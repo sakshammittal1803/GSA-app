@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-07T17:06:02.771Z",
+  "files": [
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/level 5 new abacus book.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/SR Level 8.docx",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/SR Level 7 New (9 level).docx",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/SR Level 6.docx",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/JR Level 1 A book pdf.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/JR Level - 2.docx",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/JR Level 3 Book A.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/Abacus level SR 2.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/ABACUS BOOK LEVEL- 3.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    },
+    {
+      "path": "C:/Users/PC/OneDrive/Desktop/new abacus book level 4.pdf",
+      "exists": false,
+      "mtimeMs": null,
+      "size": null
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "docx",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "docx",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "docx",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "docx",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    },
+    {
+      "sourceId": null,
+      "kind": "pdf",
+      "exists": false,
+      "pageCount": 0,
+      "extractedCount": 0
+    }
+  ],
+  "categories": {
+    "without_formula": [],
+    "small_plus": [],
+    "small_minus": [],
+    "big_plus": [],
+    "big_minus": [],
+    "combo_plus": [],
+    "combo_minus": [],
+    "mixed": []
+  },
+  "totals": {
+    "without_formula": 0,
+    "small_plus": 0,
+    "small_minus": 0,
+    "big_plus": 0,
+    "big_minus": 0,
+    "combo_plus": 0,
+    "combo_minus": 0,
+    "mixed": 0
+  }
+}

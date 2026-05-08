@@ -1,0 +1,28 @@
+{
+  "name": "gsa-master",
+  "version": "1.0.0",
+  "description": "GSA Educational Council - Abacus Mental Math Training Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "prod": "NODE_ENV=production node server.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "abacus",
+    "mental-math",
+    "education",
+    "soroban",
+    "training"
+  ],
+  "author": "GSA Educational Council",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

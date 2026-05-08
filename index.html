@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="Abacus Mastery | GSA">Abacus Mastery | GSA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=gsa-test-review-solutions-20260507">
+    <!-- PDF Generation Libraries -->
+    <script src="html2canvas.min.js"></script>
+    <script src="jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- LANGUAGE SELECTION MODAL (First time setup) -->
+
+    <div class="app-wrapper" style="display:none;">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo-container">
+                <div class="premium-logo-wrapper">
+                    <img src="logo.png" alt="Logo">
+                </div>
+                <div class="premium-logo-text">
+                    <span class="gsa-text">GSA</span>
+                    <span
+                        style="font-size: 0.75rem; font-weight: 500; color: #b2bec3; text-transform: uppercase; letter-spacing: 1px;">Educational
+                        Council</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- COMMON -->
+                <button class="nav-item active" data-view="main-canvas">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/calculator.png" alt="icon">
+                    <span data-i18n="Practice">Practice</span>
+                </button>
+                <button class="nav-item" data-view="test-dashboard">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/exam.png" alt="icon">
+                    <span data-i18n="Test Mode">Test Mode</span>
+                </button>
+
+                <!-- OPERATOR/STAFF FEATURES -->
+                <button class="nav-item" data-view="leaderboard-dashboard">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/trophy.png" alt="icon">
+                    <span data-i18n="Leaderboard">Leaderboard</span>
+                </button>
+
+                <button class="nav-item" data-view="staff-dashboard">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/video.png" alt="icon">
+                    <span data-i18n="Video Section">Video Section</span>
+                </button>
+
+                <button class="nav-item" data-view="user-management">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/user.png" alt="icon">
+                    <span data-i18n="User Management">User Management</span>
+                </button>
+
+                <button class="nav-item" data-view="teacher-analytics">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/combo-chart--v1.png" alt="icon">
+                    <span data-i18n="Student Analysis">Student Analysis</span>
+                </button>
+
+                <button class="nav-item" data-view="games-dashboard">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/controller.png" alt="icon">
+                    <span data-i18n="Brain Games">Brain Games</span>
+                </button>
+                <button class="nav-item" data-view="sample-paper-canvas">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/document.png" alt="icon">
+                    <span data-i18n="Sample Paper">Sample Paper</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+            </div>
+        </aside>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-layout">
+            <!-- TOP NAV -->
+            <header class="top-nav">
+                <div class="top-nav-left">
+                    <h2 id="current-view-title" data-i18n="Practice">Practice</h2>
+                </div>
+
+                <div id="practice-stats" class="practice-stats-header hidden">
+                    <div class="stat-item">
+                        <span data-i18n="Questions Practice Today:">Questions Practice Today:</span> <span
+                            id="practice-count-today">0</span>
+                    </div>
+                </div>
+
+
+
+                <div class="top-nav-right">
+                    <!-- LANGUAGE SWITCHER -->
+                    <div class="lang-switcher">
+                        <button id="btn-lang-en" class="lang-btn active">EN</button>
+                        <button id="btn-lang-ro" class="lang-btn">RO</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT AREA -->
+            <div class="content-container">
+
+                <!-- MAIN CANVAS AREA -->
+                <div id="main-canvas" class="canvas">
+                    <div class="dashboard-page animate-fade-up" id="practice-dashboard">
+                        <!-- HERO SECTION (VISIBLE BEFORE START) -->
+                        <div id="practice-hero" class="platform-hero">
+                            <div class="hero-content">
+                                <div class="hero-copy">
+                                    <span class="badge" data-i18n="Welcome Back">Welcome Back</span>
+                                    <h1 data-i18n="Master Your Mental Math">Master Your Mental Math</h1>
+                                    <div class="practice-hero-actions">
+                                        <button class="btn-green practice-hero-button animate-pulse practice-launch-btn" data-practice-op="formula" data-level-type="soroban-mixed" data-digits="1" data-rows="5" data-allow-sub="true" data-i18n="Practice Formula">Practice Formula</button>
+                                    </div>
+                                    <div class="hero-chip-list" aria-label="Platform sections" data-i18n-aria-label="Platform sections">
+                                        <span class="hero-chip" data-i18n="Practice">Practice</span>
+                                        <span class="hero-chip" data-i18n="Test Mode">Test Mode</span>
+                                        <span class="hero-chip" data-i18n="Brain Games">Brain Games</span>
+                                        <span class="hero-chip" data-i18n="Sample Paper">Sample Paper</span>
+                                    </div>
+                                </div>
+                                <div class="hero-metrics">
+                                    <div class="practice-overview-grid" aria-label="Practice overview" data-i18n-aria-label="Practice overview">
+                                        <article class="practice-overview-card">
+                                            <span class="overview-label" data-i18n="Today's Practice">Today's Practice</span>
+                                            <strong id="practice-overview-count">0</strong>
+                                            <p data-i18n="Questions completed today.">Questions completed today.</p>
+                                        </article>
+                                        <article class="practice-overview-card">
+                                            <span class="overview-label" data-i18n="Current Focus">Current Focus</span>
+                                            <strong id="practice-overview-focus" data-i18n="Addition & Subtraction">Addition &amp; Subtraction</strong>
+                                            <p data-i18n="Your active practice track.">Your active practice track.</p>
+                                        </article>
+                                        <article class="practice-overview-card">
+                                            <span class="overview-label" data-i18n="Display Style">Display Style</span>
+                                            <strong id="practice-overview-display" data-i18n="Number View">Number View</strong>
+                                            <p data-i18n="How numbers appear in the arena.">How numbers appear in the arena.</p>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PRACTICE OPERATION SELECTION -->
+                        <div id="practice-selection" class="games-grid stagger-up">
+                            <div class="game-card practice-card" data-op="addsub">
+                                <div class="stat-icon blue">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 5v14M5 12h14" />
+                                    </svg>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14" />
+                                    </svg>
+                                </div>
+                                <h3 data-i18n="Addition & Subtraction">Addition & Subtraction</h3>
+                                <p data-i18n="Practice basic and advanced mental arithmetic.">Practice basic and
+                                    advanced
+                                    mental arithmetic.</p>
+                                <button class="btn-green mt-3 animate-pulse" data-i18n="Start Practice">Start
+                                    Practice</button>
+                            </div>
+                            <div class="game-card practice-card" data-op="multiply">
+                                <div class="stat-icon green">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 6l12 12M18 6L6 18" />
+                                    </svg>
+                                </div>
+                                <h3 data-i18n="Multiplication">Multiplication</h3>
+                                <p data-i18n="Test your multiplication speed and accuracy.">Test your multiplication
+                                    speed
+                                    and accuracy.</p>
+                                <button class="btn-green mt-3 animate-pulse" data-i18n="Start Practice">Start
+                                    Practice</button>
+                            </div>
+                            <div class="game-card practice-card" data-op="divide">
+                                <div class="stat-icon purple">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="6" r="1.8" fill="currentColor" stroke="none" />
+                                        <path d="M5 12h14" />
+                                        <circle cx="12" cy="18" r="1.8" fill="currentColor" stroke="none" />
+                                    </svg>
+                                </div>
+                                <h3 data-i18n="Division">Division</h3>
+                                <p data-i18n="Master complex division problems mentally.">Master complex division
+                                    problems
+                                    mentally.</p>
+                                <button class="btn-green mt-3 animate-pulse" data-i18n="Start Practice">Start
+                                    Practice</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STRICT REFERENCE PRACTICE ARENA -->
+                    <div id="practice-arena" class="practice-arena hidden">
+                        <div class="arena-shell">
+                            <section class="arena-stage-card">
+                                <div class="arena-session-header">
+                                    <div class="arena-session-copy">
+                                        <span class="arena-eyebrow" data-i18n="Practice Session">Practice Session</span>
+                                        <h2 data-i18n="Stay focused and solve each flash with confidence.">Stay focused and solve each flash with confidence.</h2>
+                                    </div>
+                                    <div id="arena-session-state" class="arena-session-status" data-state="ready" data-i18n="Ready">Ready</div>
+                                </div>
+
+                                <div class="arena-main">
+                                    <div id="arena-config-label" class="arena-config-badge"></div>
+                                    <div id="expression-display" class="expression-display hidden"></div>
+                                    <div id="formula-practice-panel" class="formula-practice-panel hidden">
+                                        <div class="formula-practice-card">
+                                            <div class="formula-practice-topline">
+                                                <span id="formula-practice-family" class="formula-family-pill">Small Friends</span>
+                                                <span class="formula-mode-pill" data-i18n="Fill In The Blank">Fill In The Blank</span>
+                                            </div>
+                                            <h3 id="formula-practice-title" data-i18n="Complete the missing formula part">Complete the missing formula part</h3>
+                                            <div id="formula-practice-equation" class="formula-practice-equation"></div>
+                                        </div>
+                                    </div>
+                                    <div id="flash-number" class="flash-number"></div>
+                                    <div id="result-message" class="result-message hidden"></div>
+                                </div>
+
+                                <div class="practice-footer-bar">
+                                    <div class="footer-left">
+                                        <button id="btn-play-arena" class="btn-anzan-primary" data-i18n="Play">Play</button>
+                                        <button id="btn-settings-arena" class="btn-anzan-secondary" data-i18n="Settings">Settings</button>
+                                        <button id="btn-history-arena" class="btn-anzan-secondary" data-i18n="History">History</button>
+                                        <button id="btn-fullscreen-arena" class="btn-anzan-secondary" data-i18n="Fullscreen">Fullscreen</button>
+                                        <div class="formula-practice-controls">
+                                            <details class="formula-practice-dropdown">
+                                                <summary class="formula-practice-dropdown-summary">
+                                                    <span class="formula-practice-controls-label" data-i18n="Formula">Formula</span>
+                                                    <span class="formula-practice-dropdown-hint" data-i18n="Choose Set">Choose Set</span>
+                                                    <span class="formula-practice-dropdown-caret" aria-hidden="true"></span>
+                                                </summary>
+                                                <div id="formula-practice-options" class="formula-practice-options">
+                                                    <button type="button" class="formula-option-btn is-active" data-formula-filter="all" data-i18n="All Formula">All Formula</button>
+                                                    <button type="button" class="formula-option-btn" data-formula-filter="small" data-i18n="Small Friends">Small Friends</button>
+                                                    <button type="button" class="formula-option-btn" data-formula-filter="big" data-i18n="Big Friends">Big Friends</button>
+                                                    <button type="button" class="formula-option-btn" data-formula-filter="combo" data-i18n="Combination">Combination</button>
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </div>
+
+                                    <div class="footer-right">
+                                        <div class="anzan-input-group">
+                                            <span class="input-label" data-i18n="Your answer">Your answer</span>
+                                            <input type="number" id="answer-input-arena" autocomplete="off" placeholder="" disabled>
+                                            <button id="btn-check-arena" class="btn-anzan-check" disabled data-i18n="Check">Check</button>
+                                        </div>
+                                        <p class="answer-helper" data-i18n="Press Enter to submit your answer.">Press Enter to submit your answer.</p>
+                                    </div>
+
+                                </div>
+                            </section>
+
+                            <aside class="arena-side-panel">
+                                <div class="arena-side-card">
+                                    <span class="overview-label" data-i18n="Session Setup">Session Setup</span>
+                                    <div class="arena-setup-grid">
+                                        <div class="arena-setup-item">
+                                            <span data-i18n="Operation">Operation</span>
+                                            <strong id="arena-stat-operation">Add / Sub</strong>
+                                        </div>
+                                        <div class="arena-setup-item">
+                                            <span data-i18n="Digits">Digits</span>
+                                            <strong id="arena-stat-digits">1</strong>
+                                        </div>
+                                        <div class="arena-setup-item">
+                                            <span data-i18n="Rows">Rows</span>
+                                            <strong id="arena-stat-rows">5</strong>
+                                        </div>
+                                        <div class="arena-setup-item">
+                                            <span data-i18n="Speed">Speed</span>
+                                            <strong id="arena-stat-speed">1.0s</strong>
+                                        </div>
+                                        <div class="arena-setup-item arena-setup-item-wide">
+                                            <span data-i18n="View">View</span>
+                                            <strong id="arena-stat-view" data-i18n="Number View">Number View</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="arena-side-card">
+                                    <span class="overview-label" data-i18n="Focus Tip">Focus Tip</span>
+                                    <p id="arena-focus-tip" class="arena-tip-copy" data-i18n="Watch the flash, keep the total in mind, then answer once the prompt appears.">Watch the flash, keep the total in mind, then answer once the prompt appears.</p>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BRAIN GAMES DASHBOARD -->
+                <div id="games-dashboard" class="canvas hidden">
+                    <div class="dashboard-page">
+                        <div class="dashboard-header">
+                            <h1 data-i18n="Brain Games">Brain Games</h1>
+                            <p data-i18n="Train your memory, focus, and logic with these quick challenges.">Train your
+                                memory, focus, and logic with these quick challenges.</p>
+                        </div>
+                        <div class="games-grid stagger-up">
+                            <div class="game-card" data-game="abacus-counting">
+                                <h3 data-i18n="Abacus Counting">Abacus Counting</h3>
+                                <p data-i18n="Represent the target number on the abacus.">Represent the target number on
+                                    the abacus.</p>
+                                <span class="game-card-points" data-i18n="1 point per correct answer">1 point per correct answer</span>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="abacus-flash">
+                                <h3 data-i18n="Abacus Flash Cards">Abacus Flash Cards</h3>
+                                <p data-i18n="Identify the number shown on the abacus.">Identify the number shown on the
+                                    abacus.</p>
+                                <span class="game-card-points" data-i18n="1 point per correct answer">1 point per correct answer</span>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="abacus-compare">
+                                <h3 data-i18n="Abacus Comparison">Abacus Comparison</h3>
+                                <p data-i18n="Compare values of two different abacuses.">Compare values of two different
+                                    abacuses.</p>
+                                <span class="game-card-points" data-i18n="1 point per correct answer">1 point per correct answer</span>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="ball">
+                                <h3 data-i18n="Track the Ball">Track the Ball</h3>
+                                <p data-i18n="Follow the cup hiding the ball.">Follow the cup hiding the ball.</p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="memory">
+                                <h3 data-i18n="Memory Matrix">Memory Matrix</h3>
+                                <p data-i18n="Remember and repeat the flashing pattern.">Remember and repeat the
+                                    flashing pattern.</p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="stroop">
+                                <h3 data-i18n="Stroop Match">Stroop Match</h3>
+                                <p data-i18n="Click the color of the ink, not the word.">Click the color of the ink, not
+                                    the word.</p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="odd">
+                                <h3 data-i18n="Odd One Out">Odd One Out</h3>
+                                <p data-i18n="Find the number that doesn't belong.">Find the number that doesn't belong.
+                                </p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="matchsticks">
+                                <h3 data-i18n="Matchstick Puzzles">Matchstick Puzzles</h3>
+                                <p data-i18n="Move exactly one matchstick to correct the equation.">Move exactly one
+                                    matchstick to correct the equation.</p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                            <div class="game-card" data-game="riddles"
+                                style="display: block !important; visibility: visible !important;">
+                                <h3 data-i18n="Number Riddles">Number Riddles</h3>
+                                <p data-i18n="Crack the 3-digit code using the logic hints.">Crack the 3-digit code
+                                    using
+                                    the logic hints.</p>
+                                <button class="btn-green mt-3" data-i18n="Start">Start</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLAYING GAME CANVAS -->
+                <div id="playing-game-canvas" class="canvas hidden">
+                    <div class="dashboard-page game-session-page">
+                        <div id="game-arena-wrapper" class="game-arena-shell">
+                            <div class="game-arena-toolbar">
+                                <button id="btn-back-games-shell" class="btn-grey game-back-btn"
+                                    data-i18n="Back">&larr; Back</button>
+                                <div class="game-arena-toolbar-actions">
+                                    <div id="game-score-timer" class="game-score-chip" aria-live="polite"></div>
+                                    <button id="btn-fullscreen-brain-game" class="btn-anzan-secondary game-fullscreen-btn"
+                                        data-i18n="Fullscreen">Fullscreen</button>
+                                </div>
+                            </div>
+                            <div id="game-container" class="game-session-content">
+                                <!-- Game elements injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEST MODE DASHBOARD -->
+                <div id="test-dashboard" class="canvas hidden">
+                    <div class="dashboard-page animate-fade-up">
+                        <div class="dashboard-header test-dashboard-header">
+                            <div class="dashboard-header-text">
+                                <span class="test-section-kicker" data-i18n="Ranked Official Track">Ranked Official Track</span>
+                                <h1 data-i18n="Official Test Mode">Official Test Mode</h1>
+                                <p
+                                    data-i18n="Official Tests affect your Leaderboard Ranking. You will be timed and scored on 10 randomly generated questions.">
+                                    Official Tests affect your Leaderboard Ranking. You will be timed and scored on 10
+                                    randomly generated questions.</p>
+                            </div>
+                            <div class="test-dashboard-stat-strip" aria-label="Test mode overview" data-i18n-aria-label="Test mode overview">
+                                <div class="test-dashboard-stat">
+                                    <strong>10</strong>
+                                    <span data-i18n="Levels">Levels</span>
+                                </div>
+                                <div class="test-dashboard-stat">
+                                    <strong data-i18n="Ranked">Ranked</strong>
+                                    <span data-i18n="Scoring">Scoring</span>
+                                </div>
+                                <div class="test-dashboard-stat">
+                                    <strong data-i18n="Timed">Timed</strong>
+                                    <span data-i18n="Sessions">Sessions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="test-view-container">
+                            <!-- Left sidebar with level folders -->
+                            <aside id="test-levels-sidebar" class="test-sidebar" aria-label="Test levels" data-i18n-aria-label="Test levels">
+                                <div class="test-sidebar-header">
+                                    <span class="test-sidebar-kicker" data-i18n="Official Levels">Official Levels</span>
+                                    <h3 data-i18n="Select a level">Select a Level</h3>
+                                    <p data-i18n="Choose a level from the left to explore available tests.">Choose a
+                                        level from the left to explore available tests.</p>
+                                </div>
+                            </aside>
+
+                            <!-- Right content area with test cards -->
+                            <div id="test-cards-container" class="test-content">
+                                <div class="test-empty-state">
+                                    <div class="test-empty-visual" aria-hidden="true">
+                                        <div class="test-empty-orbit test-empty-orbit-one"></div>
+                                        <div class="test-empty-orbit test-empty-orbit-two"></div>
+                                        <div class="test-empty-core">T</div>
+                                    </div>
+                                    <div class="test-empty-copy">
+                                        <span class="test-section-kicker" data-i18n="Official Track">Official Track</span>
+                                        <h3 data-i18n="Select a level">Select a Level</h3>
+                                        <p data-i18n="Choose a level from the left to explore available tests.">Choose a
+                                            level from the left to explore available tests.</p>
+                                    </div>
+                                    <div class="test-empty-stat-grid">
+                                        <article class="test-empty-stat">
+                                            <strong>100</strong>
+                                            <span data-i18n="Questions">Questions</span>
+                                            <p data-i18n="Each ranked test is built for sustained focus and clean scoring.">Each ranked test is built for sustained focus and clean scoring.</p>
+                                        </article>
+                                        <article class="test-empty-stat">
+                                            <strong data-i18n="1 Attempt">1 Attempt</strong>
+                                            <span data-i18n="Official Record">Official Record</span>
+                                            <p data-i18n="Completed tests lock so the leaderboard reflects your best official run.">Completed tests lock so the leaderboard reflects your best official run.</p>
+                                        </article>
+                                        <article class="test-empty-stat">
+                                            <strong data-i18n="Progressive">Progressive</strong>
+                                            <span data-i18n="Difficulty">Difficulty</span>
+                                            <p data-i18n="Move from direct practice to mixed pro sessions as you level up.">Move from direct practice to mixed pro sessions as you level up.</p>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEADERBOARD DASHBOARD -->
+                <div id="leaderboard-dashboard" class="canvas hidden">
+                    <div class="dashboard-page animate-fade-up leaderboard-page">
+                        <section class="leaderboard-hero">
+                            <div class="leaderboard-hero-copy">
+                                <span class="leaderboard-hero-kicker" data-i18n="Star Club Rankings">Star Club Rankings</span>
+                                <div id="leaderboard-top-winner-names" class="leaderboard-top-winner-names hidden"></div>
+                                <p data-i18n="Track official test results and abacus brain game points in one place.">Track official test results and abacus brain game points in one place.</p>
+                            </div>
+                            <span class="leaderboard-hero-bubble leaderboard-hero-bubble--one" aria-hidden="true"></span>
+                            <span class="leaderboard-hero-bubble leaderboard-hero-bubble--two" aria-hidden="true"></span>
+                            <span class="leaderboard-hero-bubble leaderboard-hero-bubble--three" aria-hidden="true"></span>
+                        </section>
+
+                        <section id="monthly-winners-card"
+                            class="leaderboard-section-card leaderboard-section-card--monthly" style="display: none;">
+                        </section>
+
+                        <!-- Last Test Rank Card -->
+                        <section id="last-test-rank-card"
+                            class="leaderboard-section-card leaderboard-section-card--summary" style="display: none;">
+                            <div class="leaderboard-summary-layout">
+                                <div class="leaderboard-summary-copy">
+                                    <div class="leaderboard-summary-chip">
+                                        <span data-i18n="Overall">Overall</span>
+                                    </div>
+                                    <h3 id="last-test-title" data-i18n="Your Overall Standing">
+                                        Your Overall Standing</h3>
+                                    <p id="last-test-info"></p>
+                                </div>
+                                <div class="leaderboard-summary-stats">
+                                    <article class="leaderboard-summary-stat leaderboard-summary-stat--rank">
+                                        <strong id="last-test-rank">-</strong>
+                                        <span data-i18n="Rank">Rank</span>
+                                    </article>
+                                    <article class="leaderboard-summary-stat leaderboard-summary-stat--score">
+                                        <strong id="last-test-score">-</strong>
+                                        <span data-i18n="Points">Points</span>
+                                    </article>
+                                    <article class="leaderboard-summary-stat leaderboard-summary-stat--time">
+                                        <strong id="last-test-time">-</strong>
+                                        <span data-i18n="Time">Time</span>
+                                    </article>
+                                    <article class="leaderboard-summary-stat leaderboard-summary-stat--tests">
+                                        <strong id="last-test-attempted">-</strong>
+                                        <span data-i18n="Activities">Activities</span>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="leaderboard-table-card"
+                            class="leaderboard-section-card leaderboard-section-card--table">
+                            <div class="leaderboard-table-head">
+                                <div>
+                                    <div class="leaderboard-summary-chip leaderboard-summary-chip--table" data-i18n="Hall of Fame">Hall of Fame</div>
+                                    <h3 class="leaderboard-table-title" data-i18n="Current Standings">Current Standings</h3>
+                                </div>
+                            </div>
+                            <div class="leaderboard-table-shell">
+                                <table class="modern-table leaderboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="Rank">Rank</th>
+                                            <th data-i18n="Student">Student</th>
+                                            <th data-i18n="Points">Points</th>
+                                            <th data-i18n="Correct">Correct</th>
+                                            <th data-i18n="Time">Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaderboard-table-body">
+                                        <!-- Filled via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+
+
+                <!-- SAMPLE PAPER CANVAS -->
+                <div id="sample-paper-canvas" class="canvas hidden">
+                    <div class="dashboard-page"
+                        style="background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 1400px; margin: 20px auto;">
+                        <div class="dashboard-header"
+                            style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                            <div>
+                                <h1 data-i18n="Sample Paper">Sample Paper</h1>
+                                <p data-i18n="Generate and print standardized Soroban competition papers.">Generate and
+                                    print standardized Soroban competition papers.</p>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button id="btn-generate-paper" class="btn-green" data-i18n="Generate New">Generate
+                                    New</button>
+                                <button id="btn-practice-paper" class="btn-grey" data-i18n="Practice Sample Paper">Practice Sample Paper</button>
+                                <button id="btn-submit-paper" class="btn-grey hidden" data-i18n="Submit Sample Paper">Submit Sample Paper</button>
+                                <button id="btn-show-answers" class="btn-grey" data-i18n="Show Answers">Show Answers</button>
+                                <button id="btn-print-paper" class="btn-grey"
+                                    data-i18n="Download PDF">Download PDF</button>
+                            </div>
+                        </div>
+
+                        <div id="sample-paper-practice-status" class="sample-paper-practice-status hidden"></div>
+
+                        <!-- Formula Configuration -->
+                        <div id="paper-config-section"
+                            style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                            <h3 style="margin: 0 0 20px 0; color: #2d3436;" data-i18n="Formula Configuration">Formula Configuration</h3>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+
+                                <div style="background: white; padding: 15px; border-radius: 8px;">
+                                    <label data-i18n="Formula Type"
+                                        style="display: block; font-weight: 600; margin-bottom: 8px; color: #2d3436;">Formula
+                                        Type</label>
+                                    <select id="paper-formula-type"
+                                        style="width: 100%; padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 0.95rem;">
+                                        <option value="direct" data-i18n="Without Formula">Without Formula</option>
+                                        <option value="small" data-i18n="Small Friends">Small Friends</option>
+                                        <option value="big" data-i18n="Big Friends">Big Friends</option>
+                                        <option value="combo" data-i18n="Combination">Combination</option>
+                                        <option value="mixed" data-i18n="All Formulas">All Formulas</option>
+                                        <option value="combined-plus" data-i18n="Small + Big + Combination (Plus Combined)">Small + Big + Combination (Plus Combined)</option>
+                                        <option value="combined-minus" data-i18n="Small + Big + Combination (Minus Combined)">Small + Big + Combination (Minus Combined)
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div style="background: white; padding: 15px; border-radius: 8px;">
+                                    <label data-i18n="Operation"
+                                        style="display: block; font-weight: 600; margin-bottom: 8px; color: #2d3436;">Operation</label>
+                                    <select id="paper-formula-operation"
+                                        style="width: 100%; padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 0.95rem;">
+                                        <option value="plus" data-i18n="Plus (+)">Plus (+)</option>
+                                        <option value="minus" data-i18n="Minus (-)">Minus (-)</option>
+                                        <option value="both">Both (±)</option>
+                                    </select>
+                                </div>
+
+                                <div style="background: white; padding: 15px; border-radius: 8px;">
+                                    <label data-i18n="Digits"
+                                        style="display: block; font-weight: 600; margin-bottom: 8px; color: #2d3436;">Digits</label>
+                                    <input type="number" id="paper-formula-digits" value="1" min="1" max="9"
+                                        style="width: 100%; padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px;">
+                                </div>
+
+                                <div style="background: white; padding: 15px; border-radius: 8px;">
+                                    <label data-i18n="Multiplication Digits"
+                                        style="display: block; font-weight: 600; margin-bottom: 8px; color: #2d3436;">Multiplication
+                                        Digits</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                        <input type="number" id="paper-multiply-digits1" value="2" min="1" max="9"
+                                            placeholder="1st" data-i18n-placeholder="1st"
+                                            style="padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px;">
+                                        <input type="number" id="paper-multiply-digits2" value="1" min="1" max="9"
+                                            placeholder="2nd" data-i18n-placeholder="2nd"
+                                            style="padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px;">
+                                    </div>
+                                </div>
+
+                                <div style="background: white; padding: 15px; border-radius: 8px;">
+                                    <label data-i18n="Division Digits"
+                                        style="display: block; font-weight: 600; margin-bottom: 8px; color: #2d3436;">Division
+                                        Digits</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                        <input type="number" id="paper-divide-digits1" value="2" min="1" max="9"
+                                            placeholder="Dividend" data-i18n-placeholder="Dividend"
+                                            style="padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px;">
+                                        <input type="number" id="paper-divide-digits2" value="1" min="1" max="9"
+                                            placeholder="Divisor" data-i18n-placeholder="Divisor"
+                                            style="padding: 8px; border: 2px solid #e2e8f0; border-radius: 6px;">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <p style="margin: 15px 0 0 0; color: #64748b; font-size: 0.9rem;" data-i18n="Total: 100 questions (60 Formula + 20 Multiplication + 20 Division)">Total: 100 questions (60
+                                Formula + 20 Multiplication + 20 Division)</p>
+                        </div>
+
+                        <div id="paper-content" style="width: 100%; border-top: 1px solid #edf2f7; padding-top: 30px;">
+                            <!-- Filled via JS -->
+                        </div>
+                    </div>
+                </div>
+                <!-- USER MANAGEMENT (Operator/Teacher/Student) -->
+                <div id="user-management" class="canvas hidden">
+                    <div class="dashboard-page">
+                        <!-- Header with gradient -->
+                        <div class="dashboard-header dashboard-hero-card">
+                            <div class="dashboard-header-text">
+                                <h1 data-i18n="User Management">User Management</h1>
+                                <p data-i18n="Create, manage, and freeze Student and Teacher accounts.">Create, manage, and freeze Student and Teacher accounts.</p>
+                            </div>
+                            <button id="btn-add-user" class="dashboard-hero-action" data-i18n="+ Create User">+ Create User</button>
+                        </div>
+
+                        <!-- Stats Cards - Symmetrical 3 columns -->
+                        <div class="management-stat-strip">
+                            <div class="management-stat-card">
+                                <div class="management-stat-label" data-i18n="Total Users">Total Users</div>
+                                <div class="management-stat-value" id="stats-total-users">4</div>
+                            </div>
+
+                            <div class="management-stat-card">
+                                <div class="management-stat-label" data-i18n="Teachers">Teachers</div>
+                                <div class="management-stat-value" id="stats-active-teachers">1</div>
+                            </div>
+
+                            <div class="management-stat-card">
+                                <div class="management-stat-label" data-i18n="Students">Students</div>
+                                <div class="management-stat-value" id="stats-active-students">3</div>
+                            </div>
+                        </div>
+
+                        <!-- User Cards - Rectangular boxes instead of table -->
+                        <div id="user-table-body" style="display: grid; gap: 15px;">
+                            <!-- Filled via JS with rectangular cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAFF DASHBOARD (Wayground Admin Inspired) -->
+                <div id="staff-dashboard" class="canvas hidden">
+                    <div class="dashboard-page">
+                        <div class="dashboard-header dashboard-hero-card">
+                            <div class="dashboard-header-text">
+                                <h1 data-i18n="Video Section">Video Section</h1>
+                                <p data-i18n="Manage video lectures and language uploads">Manage video lectures and language uploads</p>
+                            </div>
+                        </div>
+
+                        <!-- Study Material Manager UI -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 0;">
+
+
+                            <!-- DUBBED VIDEO LECTURES SECTION -->
+                            <div
+                                style="background: white; border-radius: 16px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; grid-column: 1 / -1; max-width: 1200px; margin: 0 auto; width: 100%;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                                    <div>
+                                        <h3
+                                            style="color: #1e293b; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; margin: 0 0 8px 0;">
+                                            <span style="font-size: 1.5rem;">🌍</span> Video Lectures (Multi-Language)
+                                        </h3>
+                                        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Upload video lectures
+                                            in multiple languages for better accessibility</p>
+                                    </div>
+                                    <div style="display: flex; gap: 10px;">
+                                        <button onclick="exportDubbedVideos()" class="btn-anzan-primary"
+                                            style="padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; background: #3b82f6; border: none; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2); white-space: nowrap;">
+                                            📥 Export Backup
+                                        </button>
+                                        <label for="import-dubbed-videos" class="btn-anzan-primary"
+                                            style="cursor: pointer; padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; background: #8b5cf6; border: none; box-shadow: 0 2px 6px rgba(139, 92, 246, 0.2); white-space: nowrap; display: inline-block;">
+                                            📤 Import Backup
+                                        </label>
+                                        <input type="file" id="import-dubbed-videos" class="hidden" accept=".json"
+                                            onchange="importDubbedVideos(event)">
+                                    </div>
+                                </div>
+                                <p
+                                    style="color: #10b981; font-size: 0.8rem; margin: 10px 0 20px 0; padding: 8px 12px; background: #d1fae5; border-radius: 6px; border-left: 3px solid #10b981;">
+                                    ✓ Videos are automatically saved to permanent storage and protected from deletion.
+                                    Export Backup for external safety.
+                                </p>
+
+                                <div id="video-storage-status"
+                                    style="color: #0f67c6; font-size: 0.8rem; margin: -8px 0 18px 0; padding: 10px 12px; background: #eff6ff; border-radius: 8px; border-left: 3px solid #0f67c6;">
+                                    Checking video storage...
+                                </div>
+
+                                <div
+                                    style="display: flex; gap: 12px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px;">
+                                    <!-- Hinglish (Original) -->
+                                    <div
+                                        style="border: 2px solid #e2e8f0; border-radius: 12px; padding: 16px; background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%); transition: all 0.3s; position: relative; min-width: 200px; flex: 1;">
+                                        <div
+                                            style="position: absolute; top: 6px; right: 6px; background: #f59e0b; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 700;">
+                                            ORIGINAL</div>
+                                        <div
+                                            style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px;">
+                                            <span style="font-size: 2rem;">🇮🇳</span>
+                                            <h4
+                                                style="margin: 0; color: #1e293b; font-size: 0.95rem; font-weight: 700; text-align: center;">
+                                                Hinglish</h4>
+                                        </div>
+                                        <label for="upload-dubbed-hinglish" class="btn-anzan-primary"
+                                            style="cursor: pointer; padding: 8px 14px; font-size: 0.85rem; width: 100%; text-align: center; display: block; border-radius: 8px; background: #f59e0b; border: none; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3); transition: all 0.2s;">
+                                            <span style="font-size: 1rem;">+</span> Upload
+                                        </label>
+                                        <input type="file" id="upload-dubbed-hinglish" class="hidden" accept="video/*"
+                                            data-lang="hinglish">
+                                        <div id="dubbed-hinglish-status"
+                                            style="margin-top: 8px; font-size: 0.75rem; color: #64748b; min-height: 18px; text-align: center; font-weight: 600;">
+                                        </div>
+                                    </div>
+
+                                    <!-- English -->
+                                    <div
+                                        style="border: 2px solid #e2e8f0; border-radius: 12px; padding: 16px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); transition: all 0.3s; min-width: 200px; flex: 1;">
+                                        <div
+                                            style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px;">
+                                            <span style="font-size: 2rem;">🇬🇧</span>
+                                            <h4
+                                                style="margin: 0; color: #1e293b; font-size: 0.95rem; font-weight: 700; text-align: center;">
+                                                English</h4>
+                                        </div>
+                                        <label for="upload-dubbed-en" class="btn-anzan-primary"
+                                            style="cursor: pointer; padding: 8px 14px; font-size: 0.85rem; width: 100%; text-align: center; display: block; border-radius: 8px; background: #198754; border: none; box-shadow: 0 2px 6px rgba(25, 135, 84, 0.2); transition: all 0.2s;">
+                                            <span style="font-size: 1rem;">+</span> Upload
+                                        </label>
+                                        <input type="file" id="upload-dubbed-en" class="hidden" accept="video/*"
+                                            data-lang="en">
+                                        <div id="dubbed-en-status"
+                                            style="margin-top: 8px; font-size: 0.75rem; color: #64748b; min-height: 18px; text-align: center; font-weight: 600;">
+                                        </div>
+                                    </div>
+
+                                    <!-- Other languages removed -->
+                                </div>
+
+                                <!-- Uploaded Dubbed Videos List -->
+                                <div id="dubbed-videos-list" style="border-top: 1px solid #e2e8f0; padding-top: 20px;">
+                                    <!-- Dubbed videos will be listed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEACHER ANALYTICS -->
+                <div id="teacher-analytics" class="canvas hidden">
+                    <div class="dashboard-page">
+                        <div class="dashboard-header" style="position: relative;">
+                            <button class="btn-grey back-to-dash"
+                                style="position: absolute; top: 0; right: 0; left: auto; padding: 8px 16px; font-size: 0.8rem;"
+                                data-i18n="Back">Back &rarr;</button>
+                            <div class="dashboard-header-text"
+                                style="width: 100%; text-align: left; padding-left: 100px;">
+                                <h1 data-i18n="Student Analytics">Student Analytics</h1>
+                                <p data-i18n="Monitor your performance and test activity.">Monitor your performance and test activity.</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-cards-grid" id="teacher-analytics-stats">
+
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <span class="stat-label" data-i18n="Recorded Tests">Recorded Tests</span>
+                                    <span class="stat-value" id="stats-teacher-tests">0</span>
+                                </div>
+                                <div class="stat-icon green">📝</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <span class="stat-label" data-i18n="Avg. Class Accuracy">Avg. Class Accuracy</span>
+                                    <span class="stat-value" id="stats-teacher-accuracy">0%</span>
+                                </div>
+                                <div class="stat-icon purple">🎯</div>
+                            </div>
+                        </div>
+
+                        <div class="resource-row-header" style="margin-top: 40px;">
+                            <span style="font-weight: 600; color: #1e293b;" data-i18n="Recent Student Activity">Recent Student Activity</span>
+                        </div>
+
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="Student">Student</th>
+                                    <th data-i18n="Recent Test">Recent Test</th>
+                                    <th data-i18n="Score">Score</th>
+                                    <th data-i18n="Accuracy">Accuracy</th>
+                                    <th data-i18n="Time">Time</th>
+                                    <th data-i18n="Date">Date</th>
+                                    <th data-i18n="Review">Review</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-analytics-body">
+                                <!-- Filled via JS -->
+                            </tbody>
+                        </table>
+                        <div id="test-review-panel" class="test-review-panel hidden"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- CREATE USER MODAL (Student/Teacher) -->
+    <div id="add-user-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 data-i18n="Create New User">Create New User</h3>
+                <button id="close-add-user" class="close-btn" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-user-id" data-i18n="Unique ID (Email)">Unique ID (Email)</label>
+                    <input type="email" id="new-user-id" placeholder="student@gsa.com" data-i18n-placeholder="student@gsa.com">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-pass" data-i18n="Password">Password</label>
+                    <input type="text" id="new-user-pass" placeholder="password123" data-i18n-placeholder="password123">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-role" data-i18n="Role">Role</label>
+                    <select id="new-user-role" class="custom-select">
+                        <option value="STUDENT" data-i18n="Student">Student</option>
+                        <option value="TEACHER" data-i18n="Teacher">Teacher</option>
+                        <option value="OPERATOR" data-i18n="Operator">Operator</option>
+                    </select>
+                </div>
+                <button id="btn-save-user" class="btn-primary-auth" style="margin-top:20px; width:100%;" data-i18n="Create Account">Create
+                    Account</button>
+            </div>
+        </div>
+    </div>
+    <div id="permissions-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 id="permissions-modal-title">Permissions</h3>
+                <button id="close-permissions-modal" class="close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="permissions-modal-user" style="margin-bottom: 16px; color: #475569; font-weight: 700;"></div>
+                <div id="permissions-checkbox-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px;"></div>
+                <button id="btn-save-permissions" class="btn-primary-auth" style="margin-top:20px; width:100%;">Save Permissions</button>
+            </div>
+        </div>
+    </div>
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="Settings">Settings</h3>
+                <button id="close-settings" class="close-btn" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Type Selector -->
+                <div class="form-group" id="level-type-setting-group" style="grid-column: span 3;">
+                    <label for="set-level-type" data-i18n="Type">Type</label>
+                    <select id="set-level-type" class="custom-select" style="width: 100%;">
+                        <option value="soroban-direct" data-i18n="Without Formula">Without Formula</option>
+                        <option value="soroban-small-plus" data-i18n="Small Friends (+)">Small Friends (+)</option>
+                        <option value="soroban-small-minus" data-i18n="Small Friends (-)">Small Friends (-)</option>
+                        <option value="soroban-small" data-i18n="Small Friends (+ & -)">Small Friends (+ & -)</option>
+                        <option value="soroban-big-plus" data-i18n="Big Friends (+)">Big Friends (+)</option>
+                        <option value="soroban-big-minus" data-i18n="Big Friends (-)">Big Friends (-)</option>
+                        <option value="soroban-big" data-i18n="Big Friends (+ & -)">Big Friends (+ & -)</option>
+                        <option value="soroban-combo-plus" data-i18n="Combination (+)">Combination (+)</option>
+                        <option value="soroban-combo-minus" data-i18n="Combination (-)">Combination (-)</option>
+                        <option value="soroban-combo" data-i18n="Combination (+ & -)">Combination (+ & -)</option>
+                        <option value="soroban-mixed" data-i18n="All Formulas (+ & -)">All Formulas (+ & -)</option>
+                        <option value="soroban-combined-plus" data-i18n="Small + Big + Combination (Plus Combined)">Small + Big + Combination (Plus Combined)</option>
+                        <option value="soroban-combined-minus" data-i18n="Small + Big + Combination (Minus Combined)">Small + Big + Combination (Minus Combined)</option>
+                        <option value="addsub" data-i18n="Standard Add/Sub">Standard Add/Sub</option>
+                        <option value="pro-practice" data-i18n="Pro Practice (All Operations)">Pro Practice (All Operations)</option>
+                    </select>
+                </div>
+
+                <!-- Shared Flash & Row Settings -->
+                <div class="form-group flash-container">
+                    <label for="set-flash" data-i18n="Flash (sec)">Flash (sec)</label>
+                    <input type="number" id="set-flash" value="1.0" min="0.55" max="5.0" step="0.05">
+                </div>
+                <div class="form-group" id="digits-setting-group">
+                    <label for="set-digits" data-i18n="Digits">Digits</label>
+                    <select id="set-digits" class="custom-select">
+                        <option value="1" data-i18n="1 Digit">1 Digit</option>
+                        <option value="2" data-i18n="2 Digits">2 Digits</option>
+                        <option value="3" data-i18n="3 Digits">3 Digits</option>
+                        <option value="4" data-i18n="4 Digits">4 Digits</option>
+                        <option value="5" data-i18n="5 Digits">5 Digits</option>
+                        <option value="6" data-i18n="6 Digits">6 Digits</option>
+                        <option value="7" data-i18n="7 Digits">7 Digits</option>
+                        <option value="8" data-i18n="8 Digits">8 Digits</option>
+                        <option value="9" data-i18n="9 Digits">9 Digits</option>
+                    </select>
+                </div>
+                <div class="form-group" id="rows-setting-group">
+                    <label for="set-rows" data-i18n="Number of rows">Number of rows</label>
+                    <input type="number" id="set-rows" value="5" min="2" max="100">
+                </div>
+                <div class="form-group settings-answer-mode-group" id="flash-answer-mode-setting-group" style="grid-column: span 3;">
+                    <label data-i18n="Answer Mode:">Answer Mode:</label>
+                    <div class="settings-answer-mode-options">
+                        <label class="settings-answer-mode-option is-active">
+                            <input type="radio" name="settings-flash-answer-mode" value="after-each" checked>
+                            <span data-i18n="Answer After Each Question">Answer After Each Question</span>
+                        </label>
+                        <label class="settings-answer-mode-option">
+                            <input type="radio" name="settings-flash-answer-mode" value="at-end">
+                            <span data-i18n="Answer All At End">Answer All At End</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="flash-question-count-setting-group" style="grid-column: span 3;">
+                    <label for="set-flash-questions" data-i18n="Number of Questions:">Number of Questions</label>
+                    <input type="number" id="set-flash-questions" value="10" min="1" max="100">
+                </div>
+
+                <!-- Voice Settings -->
+                <div class="form-group checkbox-group">
+                    <label for="set-voice" data-i18n="Voice">Voice</label>
+                    <input type="checkbox" id="set-voice">
+                </div>
+                <div class="form-group border-bottom">
+                    <label for="set-voice-lang" data-i18n="Voice Language">Voice Language</label>
+                    <select id="set-voice-lang" class="custom-select" style="width: 180px;">
+                        <option value="en-US" data-i18n="English (US)">English (US)</option>
+                    </select>
+                    <button id="btn-test-voice" class="btn-secondary" style="margin-top: 10px; padding: 8px 16px;" data-i18n="Test Voice">Test
+                        Voice</button>
+                </div>
+
+                <!-- Display View Settings -->
+                <div class="form-group" style="grid-column: span 3;">
+                    <label for="set-display-view" data-i18n="Display View">Display View</label>
+                    <select id="set-display-view" class="custom-select" style="width: 100%;">
+                        <option value="number" data-i18n="Number Only">Number Only</option>
+                        <option value="abacus" data-i18n="Abacus Only">Abacus Only</option>
+                        <option value="both" data-i18n="Both (Number & Abacus)">Both (Number & Abacus)</option>
+                    </select>
+                </div>
+
+                <!-- Standard Add/Sub Settings -->
+                <div id="settings-addsub" class="operation-settings hidden">
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="set-decimal-mode" data-i18n="Decimal Mode">Decimal Mode</label>
+                        <select id="set-decimal-mode" class="custom-select" style="width: 100%;">
+                            <option value="off" data-i18n="Off">Off</option>
+                            <option value="on" data-i18n="On">On</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-decimal-places" data-i18n="Decimal Places">Decimal Places</label>
+                        <input type="number" id="set-decimal-places" value="1" min="1" max="3">
+                    </div>
+                </div>
+
+                <!-- Multiplication Practice Settings -->
+                <div id="settings-multiply" class="operation-settings hidden">
+                    <div class="form-group" style="grid-column: span 3;">
+                        <label for="set-mul-mode" data-i18n="Multiplication Operation">Multiplication Operation</label>
+                        <select id="set-mul-mode" class="custom-select" style="width: 100%;">
+                            <option value="multiply" data-i18n="Multiplication">Multiplication</option>
+                            <option value="square" data-i18n="Squares">Squares</option>
+                            <option value="cube" data-i18n="Cubes">Cubes</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="multiply-d1-setting-group">
+                        <label for="set-mul-d1" data-i18n="Multiplication Digits (1st)">Multiplication Digits (1st)</label>
+                        <input type="number" id="set-mul-d1" value="2" min="1" max="10">
+                    </div>
+                    <div class="form-group" id="multiply-d2-setting-group">
+                        <label for="set-mul-d2" data-i18n="Multiplication Digits (2nd)">Multiplication Digits (2nd)</label>
+                        <input type="number" id="set-mul-d2" value="1" min="1" max="10">
+                    </div>
+                    <div class="form-group hidden" id="multiply-power-digits-setting-group" style="grid-column: span 2;">
+                        <label for="set-mul-power-digits" id="set-mul-power-digits-label" data-i18n="Square Digits">Square Digits</label>
+                        <input type="number" id="set-mul-power-digits" value="2" min="1" max="9">
+                    </div>
+                </div>
+
+                <!-- Division Practice Settings -->
+                <div id="settings-divide" class="operation-settings hidden">
+                    <div class="form-group" style="grid-column: span 3;">
+                        <label for="set-div-mode" data-i18n="Division Operation">Division Operation</label>
+                        <select id="set-div-mode" class="custom-select" style="width: 100%;">
+                            <option value="divide" data-i18n="Division">Division</option>
+                            <option value="square-root" data-i18n="Square Root">Square Root</option>
+                            <option value="cube-root" data-i18n="Cube Root">Cube Root</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="divide-d1-setting-group">
+                        <label for="set-div-d1" data-i18n="Division Dividend Digits">Division Dividend Digits</label>
+                        <input type="number" id="set-div-d1" value="2" min="1" max="10">
+                    </div>
+                    <div class="form-group" id="divide-d2-setting-group">
+                        <label for="set-div-d2" data-i18n="Division Divisor Digits">Division Divisor Digits</label>
+                        <input type="number" id="set-div-d2" value="1" min="1" max="10">
+                    </div>
+                    <div class="form-group hidden" id="divide-root-digits-setting-group" style="grid-column: span 2;">
+                        <label for="set-div-root-digits" id="set-div-root-digits-label" data-i18n="Question Digits">Question Digits</label>
+                        <input type="number" id="set-div-root-digits" value="2" min="1" max="9">
+                    </div>
+                </div>
+
+                <!-- Pro Practice Settings (Multiplication & Division) -->
+                <div id="settings-pro-practice" class="operation-settings hidden">
+                    <div class="form-group">
+                        <label for="set-pro-mul-d1" data-i18n="Multiplication Digits (1st)">Multiplication Digits (1st)</label>
+                        <input type="number" id="set-pro-mul-d1" value="2" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-pro-mul-d2" data-i18n="Multiplication Digits (2nd)">Multiplication Digits (2nd)</label>
+                        <input type="number" id="set-pro-mul-d2" value="1" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-pro-div-d1" data-i18n="Division Dividend Digits">Division Dividend Digits</label>
+                        <input type="number" id="set-pro-div-d1" value="2" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-pro-div-d2" data-i18n="Division Divisor Digits">Division Divisor Digits</label>
+                        <input type="number" id="set-pro-div-d2" value="1" min="1" max="10">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY MODAL -->
+    <div id="history-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="History">History</h3>
+                <button id="close-history" class="close-btn" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul id="history-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-storage-indexeddb.js?v=2.0"></script>
+    <script src="auth-system.js?v=2.1"></script>
+    <script src="soroban-shared.js"></script>
+    <script src="app.js?v=gsa-test-review-solutions-20260507"></script>
+</body>
+
+</html>

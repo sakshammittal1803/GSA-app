@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="Login | GSA Master">Login | GSA Master</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --orange: #f97316;
+            --yellow: #facc15;
+            --sky: #f0f9ff;
+            --navy: #0f172a;
+            --gray-bg: #f8fafc;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--sky) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .container.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Login Form Styles */
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            max-width: 450px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: var(--navy);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-group input.error {
+            border-color: var(--error);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .login-button:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .login-button .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        .login-button.loading .spinner {
+            display: block;
+        }
+
+        .login-button.loading .button-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .dashboard-header h1 {
+            color: var(--navy);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-email {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .user-role {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .logout-button {
+            background: var(--error);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-button:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: var(--navy);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th {
+            background: var(--gray-bg);
+            color: var(--navy);
+            font-weight: 600;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        table tr:hover {
+            background: var(--gray-bg);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-buttons button {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-frozen {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Notification Styles */
+        .notification-badge {
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .notification-item:hover {
+            background: var(--gray-bg);
+        }
+
+        .notification-item.unread {
+            background: var(--primary-light);
+        }
+
+        .notification-item .notification-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .notification-item .notification-title {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .notification-item .notification-time {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .notification-item .notification-body {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        /* Loading Overlay (Task 22.2) */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* Smooth transitions for all interactive elements (Task 22.2) */
+        button, input, select, .card, .modal-content {
+            transition: all 0.3s ease;
+        }
+
+        /* Focus styles for accessibility (Task 22.3) */
+        button:focus, input:focus, select:focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Skip to main content link for accessibility (Task 22.3) */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 10000;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* 2026 visual refresh */
+        body {
+            background:
+                radial-gradient(circle at 14% 18%, rgba(37, 99, 235, 0.2), transparent 28%),
+                radial-gradient(circle at 82% 14%, rgba(245, 158, 11, 0.16), transparent 20%),
+                linear-gradient(180deg, #f7fbff 0%, #edf4ff 100%);
+            color: var(--navy);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.04) 58%, rgba(255, 255, 255, 0) 100%),
+                radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.36), transparent 32%);
+            pointer-events: none;
+        }
+
+        main[role="main"] {
+            width: 100%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1220px;
+        }
+
+        .login-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(340px, 460px);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .login-brand-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 38px;
+            border-radius: 28px;
+            color: white;
+            background: linear-gradient(135deg, #10233f 0%, #164e63 52%, #1d4ed8 100%);
+            box-shadow: 0 26px 60px rgba(15, 23, 42, 0.22);
+        }
+
+        .login-brand-panel::before,
+        .login-brand-panel::after {
+            content: '';
+            position: absolute;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .login-brand-panel::before {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            right: -90px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 68%);
+        }
+
+        .login-brand-panel::after {
+            width: 220px;
+            height: 220px;
+            left: -40px;
+            bottom: -120px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.24), transparent 70%);
+        }
+
+        .login-brand-mark,
+        .brand-lead,
+        .brand-pill-row,
+        .brand-metric-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .login-brand-logo {
+            width: 146px;
+            height: 146px;
+            border-radius: 34px;
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 34px rgba(7, 12, 31, 0.18);
+            padding: 2px;
+        }
+
+        .login-brand-logo img {
+            width: 142px;
+            height: 142px;
+            object-fit: contain;
+            transform: scale(1.26);
+            transform-origin: center;
+        }
+
+        .brand-kicker {
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(226, 232, 240, 0.9);
+        }
+
+        .login-brand-copy h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+        }
+
+        .brand-lead {
+            max-width: 36rem;
+            margin-bottom: 26px;
+            color: rgba(226, 232, 240, 0.92);
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .brand-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: white;
+            font-size: 0.88rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .brand-metric {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-metric strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-metric span {
+            display: block;
+            color: rgba(226, 232, 240, 0.88);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .login-container {
+            max-width: none;
+            margin: 0;
+            padding: 42px 40px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+            backdrop-filter: blur(14px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            font-size: 2.35rem;
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+        }
+
+        .login-header p {
+            max-width: 28rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .form-group label {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(248, 250, 252, 0.92);
+            border-color: #dbe4f0;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            background: white;
+        }
+
+        .password-toggle {
+            right: 14px;
+            font-size: 11px;
+        }
+
+        .success-message {
+            border-radius: 14px;
+            border: 1px solid rgba(16, 185, 129, 0.18);
+        }
+
+        .login-button {
+            height: auto;
+            padding: 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #13926a 0%, #0d6c4c 100%);
+            box-shadow: 0 18px 30px rgba(13, 108, 76, 0.2);
+        }
+
+        .login-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #139e72 0%, #0d7652 100%);
+            box-shadow: 0 22px 36px rgba(13, 108, 76, 0.26);
+        }
+
+        .dashboard {
+            padding: 0;
+        }
+
+        .dashboard-header,
+        .card,
+        .modal-content {
+            border-radius: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+        }
+
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .card {
+            padding: 28px;
+        }
+
+        .btn {
+            border-radius: 12px;
+        }
+
+        @media (max-width: 960px) {
+            .login-shell {
+                gap: 18px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .login-brand-panel {
+                padding: 32px;
+            }
+
+            .login-container {
+                max-width: 560px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                align-items: flex-start;
+                justify-content: flex-start;
+                min-height: 100svh;
+                padding: 14px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .login-shell {
+                gap: 14px;
+            }
+
+            .login-brand-panel,
+            .login-container {
+                padding: 22px 18px;
+                border-radius: 20px;
+            }
+
+            .login-brand-mark {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .login-brand-logo {
+                width: 92px;
+                height: 92px;
+                border-radius: 22px;
+                padding: 2px;
+            }
+
+            .login-brand-logo img {
+                width: 90px;
+                height: 90px;
+                transform: scale(1.08);
+            }
+
+            .login-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .login-header {
+                margin-bottom: 28px;
+            }
+
+            .brand-lead {
+                margin-bottom: 18px;
+                font-size: 0.98rem;
+                line-height: 1.65;
+            }
+
+            .brand-pill-row {
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+
+            .brand-pill {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 20px;
+            }
+
+            .user-info {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 10px;
+            }
+
+            .dashboard-content {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .login-container {
+                padding: 20px 16px;
+            }
+
+            .form-group input {
+                padding: 13px 14px;
+            }
+
+            .password-toggle {
+                right: 12px;
+            }
+
+            .login-button {
+                min-height: 52px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip to main content for accessibility (Task 22.3) -->
+    <a href="#main-content" class="skip-link" data-i18n="Skip to main content">Skip to main content</a>
+
+    <!-- Loading Overlay (Task 22.2) -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div id="loginContainer" class="container active">
+        <main id="main-content" role="main">
+        <div class="login-shell">
+        <section class="login-brand-panel" aria-label="Platform introduction" data-i18n-aria-label="Platform introduction">
+            <div class="login-brand-mark">
+                <div class="login-brand-logo">
+                    <img src="logo.png" alt="GSA logo">
+                </div>
+                <div class="login-brand-copy">
+                    <span class="brand-kicker" data-i18n="GSA Educational Council">GSA Educational Council</span>
+                    <h2 data-i18n="Abacus Mastery Platform">Abacus Mastery Platform</h2>
+                </div>
+            </div>
+            <p class="brand-lead" data-i18n="A focused space for daily mental math practice, timed assessments, and guided brain games.">A focused space for daily mental math practice, timed assessments, and guided brain games.</p>
+            <div class="brand-pill-row">
+                <span class="brand-pill" data-i18n="Practice Arena">Practice Arena</span>
+                <span class="brand-pill" data-i18n="Test Mode">Test Mode</span>
+                <span class="brand-pill" data-i18n="Brain Games">Brain Games</span>
+                <span class="brand-pill" data-i18n="Progress Tracking">Progress Tracking</span>
+            </div>
+        </section>
+        <div class="login-container">
+            <div class="login-header">
+                <h1 data-i18n="Welcome Back">Welcome Back</h1>
+                <p data-i18n="Sign in to access your account">Sign in to access your account</p>
+            </div>
+
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="fullName">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                    >
+                    <div id="fullNameError" class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" data-i18n="Email Address">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        data-i18n-placeholder="Enter your email"
+                        required
+                    >
+                    <div id="emailError" class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="Password">Password</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            data-i18n-placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" title="Show password" data-i18n="Show" data-i18n-aria-label="Show password" data-i18n-title="Show password">Show</button>
+                    </div>
+                    <div id="passwordError" class="error-message"></div>
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    <span class="button-text" data-i18n="Sign In">Sign In</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+        </div>
+        </div>
+        </main>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboardContainer" class="container">
+        <main id="main-content" role="main">
+        <div class="dashboard">
+            <div class="dashboard-header" role="banner">
+                <div>
+                    <h1 data-i18n="Dashboard">Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span class="user-email" id="userEmail" aria-label="Current user email" data-i18n-aria-label="Current user email"></span>
+                    <span class="user-role" id="userRole" aria-label="Current user role" data-i18n-aria-label="Current user role"></span>
+                    <button class="logout-button" id="logoutButton" aria-label="Logout from application" data-i18n="Logout" data-i18n-aria-label="Logout from application">Logout</button>
+                </div>
+            </div>
+
+            <div class="dashboard-content" role="region" aria-label="Dashboard content" data-i18n-aria-label="Dashboard content">
+
+                <!-- Account Management Card (OPERATOR, CO_OPERATOR, TEACHER) -->
+                <div class="card" id="accountManagementCard" style="display: none;">
+                    <h2 data-i18n="Account Management">Account Management</h2>
+                    <button class="btn btn-primary" id="createAccountBtn" data-i18n="Create New Account">Create New Account</button>
+                    <button class="btn btn-secondary" id="viewAccountsBtn" style="margin-left: 10px;" data-i18n="View All Accounts">View All Accounts</button>
+                </div>
+
+                <!-- Notifications Card (OPERATOR only) -->
+                <div class="card" id="notificationsCard" style="display: none;">
+                    <h2>
+                        <span data-i18n="Notifications">Notifications</span>
+                        <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                    </h2>
+                    <button class="btn btn-primary" id="viewNotificationsBtn" data-i18n="View Notifications">View Notifications</button>
+                </div>
+
+                <!-- UI Permissions Card (OPERATOR only) -->
+                <div class="card" id="permissionsCard" style="display: none;">
+                    <h2 data-i18n="UI Permissions">UI Permissions</h2>
+                    <button class="btn btn-primary" id="managePermissionsBtn" data-i18n="Manage Permissions">Manage Permissions</button>
+                </div>
+
+                <!-- Brain Games Card (STUDENT) -->
+                <div class="card" id="brainGamesCard" style="display: none;">
+                    <h2 data-i18n="Brain Games">Brain Games</h2>
+                    <p style="color: #64748b; margin-bottom: 15px;" data-i18n="Play educational brain games">Play educational brain games</p>
+                    <button class="btn btn-primary" id="playGamesBtn" data-i18n="Play Games">Play Games</button>
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <!-- Create Account Modal -->
+    <div id="createAccountModal" class="modal" role="dialog" aria-labelledby="createAccountTitle" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="createAccountTitle" data-i18n="Create New Account">Create New Account</h2>
+                <button class="close-modal" onclick="closeModal('createAccountModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <form id="createAccountForm">
+                <div class="form-group">
+                    <label for="newEmail" data-i18n="Email Address">Email Address</label>
+                    <input type="email" id="newEmail" required>
+                    <div id="newEmailError" class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword" data-i18n="Password">Password</label>
+                    <input type="password" id="newPassword" required>
+                    <div id="newPasswordError" class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label for="newRole" data-i18n="Role">Role</label>
+                    <select id="newRole" class="form-group input" style="width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; font-family: 'Outfit', sans-serif;">
+                        <!-- Options populated dynamically based on user role -->
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" data-i18n="Create Account">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Accounts Modal -->
+    <div id="viewAccountsModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 data-i18n="All Accounts">All Accounts</h2>
+                <button class="close-modal" onclick="closeModal('viewAccountsModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div class="table-container">
+                <table id="accountsTable">
+                    <thead>
+                        <tr>
+                            <th data-i18n="Email">Email</th>
+                            <th data-i18n="Role">Role</th>
+                            <th data-i18n="Status">Status</th>
+                            <th data-i18n="Multi-Device">Multi-Device</th>
+                            <th data-i18n="Created By">Created By</th>
+                            <th data-i18n="Actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accountsTableBody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Account Modal -->
+    <div id="editAccountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="Edit Account">Edit Account</h2>
+                <button class="close-modal" onclick="closeModal('editAccountModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <form id="editAccountForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label for="editEmail" data-i18n="Email Address">Email Address</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPassword" data-i18n="Password (leave blank to keep current)">Password (leave blank to keep current)</label>
+                    <input type="password" id="editPassword">
+                </div>
+                <div class="form-group">
+                    <label for="editRole" data-i18n="Role">Role</label>
+                    <select id="editRole" class="form-group input" style="width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; font-family: 'Outfit', sans-serif;">
+                        <option value="OPERATOR" data-i18n="OPERATOR">OPERATOR</option>
+                        <option value="CO_OPERATOR" data-i18n="CO_OPERATOR">CO_OPERATOR</option>
+                        <option value="TEACHER" data-i18n="TEACHER">TEACHER</option>
+                        <option value="STUDENT" data-i18n="STUDENT">STUDENT</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" data-i18n="Update Account">Update Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 data-i18n="Notifications">Notifications</h2>
+                <button class="close-modal" onclick="closeModal('notificationsModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <button class="btn btn-secondary" id="filterAllNotifications" data-i18n="All">All</button>
+                <button class="btn btn-secondary" id="filterUnreadNotifications" style="margin-left: 10px;" data-i18n="Unread Only">Unread Only</button>
+            </div>
+            <div id="notificationsList">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Permissions Modal -->
+    <div id="permissionsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 data-i18n="Manage UI Permissions">Manage UI Permissions</h2>
+                <button class="close-modal" onclick="closeModal('permissionsModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="permissionUserId" data-i18n="Select User">Select User</label>
+                <select id="permissionUserId" class="form-group input" style="width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; font-family: 'Outfit', sans-serif;">
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+            <div id="permissionsEditor" style="margin-top: 20px;">
+                <!-- Populated dynamically -->
+            </div>
+            <button class="btn btn-primary" id="savePermissionsBtn" style="width: 100%; margin-top: 20px;" data-i18n="Save Permissions">Save Permissions</button>
+        </div>
+    </div>
+
+    <!-- Brain Games Modal -->
+    <div id="brainGamesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="Brain Games">Brain Games</h2>
+                <button class="close-modal" onclick="closeModal('brainGamesModal')" aria-label="Close modal" data-i18n-aria-label="Close modal">&times;</button>
+            </div>
+            <div id="brainGamesList">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-storage-indexeddb.js?v=2.0"></script>
+    <script src="auth-system.js?v=2.1"></script>
+    <script>
+
+        // ============================================================================
+        // UI SOUND FEEDBACK
+        // ============================================================================
+
+        const SoundManager = (() => {
+            let audioCtx = null;
+            let masterGain = null;
+            let unlocked = false;
+            let enabled = true;
+
+            function ensureContext() {
+                if (!enabled) return null;
+
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return null;
+
+                    audioCtx = new Ctx();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.value = 0.45;
+                    masterGain.connect(audioCtx.destination);
+                }
+
+                return audioCtx;
+            }
+
+            function canOutputAudio(ctx) {
+                return !!(enabled && ctx && ctx.state === 'running' && masterGain);
+            }
+
+            function tone(freq, duration, type = 'sine', gain = 0.05, delay = 0) {
+                const ctx = ensureContext();
+                if (!canOutputAudio(ctx)) return;
+
+                const start = ctx.currentTime + Math.max(0, delay);
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(Math.max(40, freq), start);
+
+                g.gain.setValueAtTime(0.0001, start);
+                g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), start + 0.006);
+                g.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(0.01, duration));
+
+                osc.connect(g);
+                g.connect(masterGain);
+
+                osc.start(start);
+                osc.stop(start + Math.max(0.02, duration) + 0.02);
+            }
+
+            function noise(duration = 0.03, gain = 0.02, delay = 0, lowpass = 1800) {
+                const ctx = ensureContext();
+                if (!canOutputAudio(ctx)) return;
+
+                const len = Math.max(1, Math.floor(ctx.sampleRate * duration));
+                const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.7;
+                }
+
+                const src = ctx.createBufferSource();
+                const filter = ctx.createBiquadFilter();
+                const g = ctx.createGain();
+                const start = ctx.currentTime + Math.max(0, delay);
+
+                src.buffer = buffer;
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(lowpass, start);
+
+                g.gain.setValueAtTime(0.0001, start);
+                g.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), start + 0.004);
+                g.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(0.01, duration));
+
+                src.connect(filter);
+                filter.connect(g);
+                g.connect(masterGain);
+
+                src.start(start);
+                src.stop(start + Math.max(0.01, duration) + 0.02);
+            }
+
+            function click() {
+                tone(1450, 0.018, 'triangle', 0.035, 0);
+                tone(980, 0.02, 'sine', 0.02, 0.01);
+            }
+
+            function nav() {
+                tone(620, 0.03, 'sine', 0.03, 0);
+                tone(860, 0.035, 'triangle', 0.03, 0.02);
+            }
+
+            function toggle() {
+                tone(980, 0.022, 'square', 0.02, 0);
+            }
+
+            function open() {
+                tone(520, 0.03, 'triangle', 0.025, 0);
+                tone(780, 0.05, 'sine', 0.03, 0.015);
+            }
+
+            function close() {
+                tone(760, 0.025, 'triangle', 0.02, 0);
+                tone(460, 0.05, 'sine', 0.022, 0.015);
+            }
+
+            function success() {
+                tone(720, 0.04, 'sine', 0.03, 0);
+                tone(980, 0.05, 'triangle', 0.032, 0.03);
+                tone(1280, 0.06, 'sine', 0.03, 0.065);
+            }
+
+            function error() {
+                tone(360, 0.06, 'sawtooth', 0.03, 0);
+                tone(300, 0.06, 'sawtooth', 0.026, 0.055);
+                noise(0.03, 0.012, 0, 1000);
+            }
+
+            function submit() {
+                tone(820, 0.05, 'sine', 0.03, 0);
+                tone(1120, 0.06, 'triangle', 0.03, 0.04);
+            }
+
+            function remove() {
+                tone(460, 0.03, 'square', 0.022, 0);
+                tone(280, 0.05, 'sawtooth', 0.02, 0.02);
+            }
+
+            const map = {
+                click,
+                nav,
+                toggle,
+                open,
+                close,
+                success,
+                error,
+                submit,
+                remove,
+                prompt: click
+            };
+
+            async function unlock() {
+                const ctx = ensureContext();
+                if (!ctx) return false;
+
+                const hasUserActivation = !navigator.userActivation || navigator.userActivation.isActive;
+
+                if (ctx.state === 'suspended') {
+                    if (!hasUserActivation) return false;
+                    try {
+                        await ctx.resume();
+                    } catch (err) {
+                        console.warn('Audio context resume failed:', err);
+                        return false;
+                    }
+                }
+
+                if (ctx.state !== 'running') return false;
+                unlocked = true;
+                return true;
+            }
+
+            function play(name = 'click') {
+                const ctx = ensureContext();
+                if (!enabled || !ctx) return;
+
+                const handler = map[name] || map.click;
+
+                if (!canOutputAudio(ctx)) {
+                    const hasUserActivation = !navigator.userActivation || navigator.userActivation.isActive;
+                    if (!hasUserActivation) return;
+
+                    Promise.resolve(unlock()).then((ok) => {
+                        const readyCtx = ensureContext();
+                        if (ok && canOutputAudio(readyCtx)) {
+                            handler();
+                        }
+                    }).catch(() => {});
+                    return;
+                }
+
+                handler();
+            }
+
+            function setEnabled(value) {
+                enabled = !!value;
+            }
+
+            function setVolume(value) {
+                const next = Math.max(0, Math.min(1, Number(value)));
+                if (masterGain && Number.isFinite(next)) {
+                    masterGain.gain.value = next;
+                }
+            }
+
+            function getState() {
+                const ctx = ensureContext();
+                return {
+                    enabled,
+                    unlocked,
+                    ctxState: ctx ? ctx.state : 'unavailable',
+                    hasMasterGain: !!masterGain,
+                    gain: masterGain ? masterGain.gain.value : 0
+                };
+            }
+
+            return { play, unlock, setEnabled, setVolume, getState };
+        })();
+
+        window.SoundManager = SoundManager;
+
+        window.runSoundSelfTest = async function () {
+            const result = { unlock: false, state: null, error: null };
+            try {
+                result.unlock = await SoundManager.unlock();
+                SoundManager.play('success');
+                setTimeout(() => SoundManager.play('success'), 180);
+                result.state = (typeof SoundManager.getState === 'function') ? SoundManager.getState() : { methods: Object.keys(SoundManager || {}) };
+            } catch (e) {
+                result.error = String(e && e.message ? e.message : e);
+            }
+            return result;
+        };
+
+        document.addEventListener('pointerdown', () => SoundManager.unlock(), { passive: true });
+        document.addEventListener('keydown', () => SoundManager.unlock());
+
+        let uiSoundsInitialized = false;
+        let dialogSoundEffectsInitialized = false;
+        let nativeAlert = window.alert.bind(window);
+        let nativeConfirm = window.confirm.bind(window);
+
+        function playUiSound(name) {
+            if (window.SoundManager) {
+                SoundManager.play(name);
+            }
+        }
+
+        function classifyDialogSound(message, type = 'alert') {
+            const text = String(message || '').toLowerCase();
+            if (/error|failed|invalid|frozen|locked|not found|cannot|denied/.test(text)) {
+                return 'error';
+            }
+
+            if (/success|updated|created|deleted|granted|revoked|saved|logged out/.test(text)) {
+                return 'success';
+            }
+
+            return type === 'confirm' ? 'prompt' : 'open';
+        }
+
+        function getActionSoundFromElement(el) {
+            if (!el) return 'click';
+
+            const id = (el.id || '').toLowerCase();
+            const text = (el.textContent || '').trim().toLowerCase();
+            const className = typeof el.className === 'string' ? el.className.toLowerCase() : '';
+
+            if (id.includes('toggle') || id.includes('permission') || className.includes('checkbox')) {
+                return 'toggle';
+            }
+
+            if (
+                id.includes('delete') ||
+                id.includes('remove') ||
+                id.includes('freeze') ||
+                text.includes('delete') ||
+                text.includes('remove') ||
+                text.includes('freeze')
+            ) {
+                return 'remove';
+            }
+
+            if (
+                id.includes('logout') ||
+                id.includes('close') ||
+                id.includes('cancel') ||
+                id.includes('back') ||
+                className.includes('close-modal') ||
+                text.includes('logout') ||
+                text.includes('close') ||
+                text.includes('cancel') ||
+                text.includes('back')
+            ) {
+                return 'close';
+            }
+
+            if (
+                id.includes('login') ||
+                id.includes('sign') ||
+                id.includes('save') ||
+                id.includes('submit') ||
+                id.includes('create') ||
+                text.includes('sign in') ||
+                text.includes('save') ||
+                text.includes('submit') ||
+                text.includes('create')
+            ) {
+                return 'submit';
+            }
+
+            if (
+                id.includes('view') ||
+                id.includes('open') ||
+                id.includes('manage') ||
+                id.includes('play') ||
+                id.includes('notification') ||
+                text.includes('view') ||
+                text.includes('open') ||
+                text.includes('manage') ||
+                text.includes('play')
+            ) {
+                return 'open';
+            }
+
+            return 'click';
+        }
+
+        function setupUISoundEffects() {
+            if (uiSoundsInitialized || !window.SoundManager) return;
+
+            document.addEventListener('click', (event) => {
+                if (!event.isTrusted) return;
+                if (!(event.target instanceof Element)) return;
+
+                const target = event.target.closest('button, [role="button"], a, .close-modal');
+                if (target) {
+                    playUiSound(getActionSoundFromElement(target));
+                    return;
+                }
+
+                if (event.target.classList.contains('modal')) {
+                    playUiSound('close');
+                }
+            }, true);
+
+            document.addEventListener('change', (event) => {
+                if (!event.isTrusted) return;
+                if (!(event.target instanceof Element)) return;
+
+                if (event.target.matches('select, input, textarea')) {
+                    playUiSound('toggle');
+                }
+            }, true);
+
+            document.addEventListener('submit', (event) => {
+                if (event && event.isTrusted === false) return;
+                playUiSound('submit');
+            }, true);
+
+            uiSoundsInitialized = true;
+        }
+
+        function initializeDialogSoundEffects() {
+            if (dialogSoundEffectsInitialized) return;
+
+            window.alert = function(message) {
+                playUiSound(classifyDialogSound(message, 'alert'));
+                return nativeAlert(message);
+            };
+
+            window.confirm = function(message) {
+                playUiSound(classifyDialogSound(message, 'confirm'));
+                return nativeConfirm(message);
+            };
+
+            dialogSoundEffectsInitialized = true;
+        }
+
+        function initializeAudioFeedback() {
+            setupUISoundEffects();
+            initializeDialogSoundEffects();
+        }
+
+        // ============================================================================
+        // APPLICATION STATE
+        // ============================================================================        
+        let currentSession = null;
+        let currentUser = null;
+        let isAuthenticated = false;
+
+        // Cache for frequently accessed data (Task 22.1)
+        const dataCache = {
+            users: null,
+            notifications: null,
+            lastCacheUpdate: null,
+            CACHE_DURATION: 5 * 60 * 1000, // 5 minutes
+            
+            /**
+             * Get cached users or fetch from storage
+             * @returns {User[]} Array of users
+             */
+            getUsers() {
+                const now = Date.now();
+                if (this.users && this.lastCacheUpdate && (now - this.lastCacheUpdate < this.CACHE_DURATION)) {
+                    return this.users;
+                }
+                this.users = UserDB.getAll();
+                this.lastCacheUpdate = now;
+                return this.users;
+            },
+            
+            /**
+             * Invalidate cache
+             */
+            invalidate() {
+                this.users = null;
+                this.notifications = null;
+                this.lastCacheUpdate = null;
+            },
+            
+            /**
+             * Update specific user in cache
+             * @param {User} user - Updated user
+             */
+            updateUser(user) {
+                if (this.users) {
+                    const index = this.users.findIndex(u => u.id === user.id);
+                    if (index !== -1) {
+                        this.users[index] = user;
+                    }
+                }
+            }
+        };
+
+        // ============================================================================
+        // INITIALIZATION (Task 19.1, 19.2, 19.3)
+        // ============================================================================
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (window.GSAI18n && window.GSAI18n.ready) {
+                await window.GSAI18n.ready;
+            }
+            initializeAudioFeedback();
+            await initializeApp();
+            setupDailyCounterReset();
+            setupConcurrentAccessHandling();
+        });
+
+        function lt(key, variables = {}) {
+            if (window.GSAI18n && typeof window.GSAI18n.translateKey === 'function') {
+                return window.GSAI18n.translateKey(key, variables);
+            }
+
+            return String(key || '').replace(/\{\{(\w+)\}\}/g, (_, token) => {
+                if (!Object.prototype.hasOwnProperty.call(variables, token)) {
+                    return '';
+                }
+                return String(variables[token]);
+            });
+        }
+
+        /**
+         * Initialize application on startup
+         * Checks for existing session, validates it, and initializes all modules
+         */
+        async function initializeApp() {
+            try {
+                if (typeof window !== 'undefined' && window.__authInitPromise && typeof window.__authInitPromise.then === 'function') {
+                    await window.__authInitPromise;
+                }
+
+                // Check for existing session on page load (with IndexedDB restore support)
+                if (typeof SessionManager.validateAndRestoreSessionAsync === 'function') {
+                    currentSession = await SessionManager.validateAndRestoreSessionAsync();
+                } else {
+                    currentSession = SessionManager.validateAndRestoreSession();
+                }
+                
+                if (currentSession) {
+                    // Restore session if valid
+                    currentUser = UserDB.getById(currentSession.userId) || UserDB.getByEmail(currentSession.email || currentSession.userId || "");
+
+                    if (!currentUser && typeof UserDB.restore === 'function') {
+                        await UserDB.restore();
+                        currentUser = UserDB.getById(currentSession.userId) || UserDB.getByEmail(currentSession.email || currentSession.userId || "");
+                    }
+                    
+                    if (currentUser) {
+                        // Validate account is still active
+                        if (currentUser.accountStatus === 'FROZEN') {
+                            handleSessionInvalidation(lt('Your account has been frozen. Please contact an administrator.'));
+                            return;
+                        }
+                        
+                        // Session is valid, user is authenticated
+                        isAuthenticated = true;
+                        showDashboard();
+                    } else {
+                        // User no longer exists (deleted account)
+                        handleSessionInvalidation(lt('Your account no longer exists. Please contact an administrator.'));
+                        return;
+                    }
+                } else {
+                    // No valid session, redirect to login
+                    isAuthenticated = false;
+                    showLogin();
+                }
+
+                // Setup event listeners
+                setupEventListeners();
+                
+            } catch (error) {
+                console.error('Error initializing application:', error);
+                showLogin();
+                alert(lt('An error occurred while loading the application. Please try again.'));
+            }
+        }
+
+        /**
+         * Handle session invalidation scenarios (Task 21.2)
+         * Detects deleted or frozen accounts and redirects with appropriate message
+         */
+        function handleSessionInvalidation(message) {
+            SessionManager.clearSession();
+            currentSession = null;
+            currentUser = null;
+            isAuthenticated = false;
+            showLogin();
+            
+            // Show error message
+            setTimeout(() => {
+                showError('passwordError', message);
+            }, 100);
+        }
+
+        /**
+         * Check if user is authenticated
+         * @returns {boolean} True if user is authenticated
+         */
+        function checkAuthStatus() {
+            return isAuthenticated && currentSession !== null && currentUser !== null;
+        }
+
+        /**
+         * Update authentication state
+         * @param {boolean} authenticated - New authentication state
+         */
+        function updateAuthState(authenticated) {
+            isAuthenticated = authenticated;
+            
+            // Update UI based on authentication state
+            if (authenticated) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        /**
+         * Setup event listeners for all interactive elements
+         */
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('passwordToggle').addEventListener('click', togglePasswordVisibility);
+            
+            // Logout
+            document.getElementById('logoutButton').addEventListener('click', handleLogout);
+            
+            // Account management
+            document.getElementById('createAccountBtn')?.addEventListener('click', () => openModal('createAccountModal'));
+            document.getElementById('viewAccountsBtn')?.addEventListener('click', () => openModal('viewAccountsModal'));
+            document.getElementById('createAccountForm').addEventListener('submit', handleCreateAccount);
+            document.getElementById('editAccountForm').addEventListener('submit', handleEditAccount);
+            
+            // Notifications
+            document.getElementById('viewNotificationsBtn')?.addEventListener('click', () => openModal('notificationsModal'));
+            document.getElementById('filterAllNotifications')?.addEventListener('click', () => loadNotifications(false));
+            document.getElementById('filterUnreadNotifications')?.addEventListener('click', () => loadNotifications(true));
+            
+            // Permissions
+            document.getElementById('managePermissionsBtn')?.addEventListener('click', () => openModal('permissionsModal'));
+            document.getElementById('permissionUserId')?.addEventListener('change', loadUserPermissions);
+            document.getElementById('savePermissionsBtn')?.addEventListener('click', saveUserPermissions);
+            
+            // Brain games
+            document.getElementById('playGamesBtn')?.addEventListener('click', () => openModal('brainGamesModal'));
+            
+            // Keyboard shortcuts (Task 22.2)
+            document.addEventListener('keydown', handleKeyboardShortcuts);
+        }
+
+        /**
+         * Setup daily counter reset mechanism (Task 11.4)
+         * Checks at midnight and resets brain game play counters
+         */
+        function setupDailyCounterReset() {
+            // Check every hour if day has changed
+            setInterval(async () => {
+                const lastResetDate = localStorage.getItem('last_counter_reset');
+                const today = new Date().toISOString().split('T')[0];
+                
+                if (lastResetDate !== today) {
+                    try {
+                        await ContentAccessController.resetDailyCounters();
+                        localStorage.setItem('last_counter_reset', today);
+                        console.log('Daily counters reset for new day');
+                    } catch (error) {
+                        console.error('Error resetting daily counters:', error);
+                    }
+                }
+            }, 60 * 60 * 1000); // Check every hour
+            
+            // Also check on page load
+            const lastResetDate = localStorage.getItem('last_counter_reset');
+            const today = new Date().toISOString().split('T')[0];
+            if (lastResetDate !== today) {
+                ContentAccessController.resetDailyCounters().then(() => {
+                    localStorage.setItem('last_counter_reset', today);
+                }).catch(error => {
+                    console.error('Error resetting daily counters:', error);
+                });
+            }
+        }
+
+        /**
+         * Setup concurrent access handling (Task 21.3)
+         * Synchronizes session state across multiple tabs/windows
+         */
+        function setupConcurrentAccessHandling() {
+            // Listen for storage changes from other tabs
+            window.addEventListener('storage', function(e) {
+                if (e.key === STORAGE_KEYS.SESSION) {
+                    // Session changed in another tab
+                    if (e.newValue === null) {
+                        // Session was cleared (logout from another tab)
+                        if (isAuthenticated) {
+                            currentSession = null;
+                            currentUser = null;
+                            isAuthenticated = false;
+                            showLogin();
+                            alert(lt('You have been logged out from another tab.'));
+                        }
+                    } else {
+                        // Session was created/updated in another tab
+                        const newSession = JSON.parse(e.newValue);
+                        if (!isAuthenticated || currentSession?.userId !== newSession.userId) {
+                            // Different user logged in from another tab
+                            currentSession = newSession;
+                            currentUser = UserDB.getById(newSession.userId);
+                            isAuthenticated = true;
+                            showDashboard();
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Handle keyboard shortcuts (Task 22.2)
+         * @param {KeyboardEvent} e - Keyboard event
+         */
+        function handleKeyboardShortcuts(e) {
+            // Ctrl/Cmd + K: Focus search (if implemented)
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                // Focus search if available
+            }
+            
+            // Escape: Close modals
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        }
+
+        // ============================================================================
+        // LOGIN FUNCTIONALITY (Task 12, enhanced with Task 21.1)
+        // ============================================================================
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim().replace(/\s+/g, ' ');
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loginButton = document.getElementById('loginButton');
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Validate inputs
+            if (!fullName) {
+                showError('fullNameError', 'Name is required');
+                return;
+            }
+
+            if (!email) {
+                showError('emailError', lt('Email is required'));
+                return;
+            }
+            
+            if (!password) {
+                showError('passwordError', lt('Password is required'));
+                return;
+            }
+            
+            if (!AuthenticationModule.validateEmailFormat(email)) {
+                showError('emailError', lt('Invalid email format'));
+                return;
+            }
+            
+            // Show loading state
+            loginButton.disabled = true;
+            loginButton.classList.add('loading');
+            
+            try {
+                // Authenticate with error handling (Task 21.1)
+                const result = await AuthenticationModule.authenticate(email, password);
+                
+                if (result.success) {
+                    let authenticatedUser = { ...result.user, fullName };
+
+                    if (typeof UserDB !== 'undefined' && authenticatedUser.id) {
+                        const updateName = typeof UserDB.updateLocal === 'function'
+                            ? UserDB.updateLocal.bind(UserDB)
+                            : UserDB.update.bind(UserDB);
+                        authenticatedUser = updateName(authenticatedUser.id, { fullName }) || authenticatedUser;
+                    }
+
+                    // Create session
+                    currentSession = SessionManager.createSession(authenticatedUser, result.session || null);
+
+                    if (typeof UserDB !== 'undefined' && authenticatedUser.id && typeof UserDB.update === 'function') {
+                        const syncedUser = UserDB.update(authenticatedUser.id, { fullName });
+                        if (syncedUser) {
+                            authenticatedUser = syncedUser;
+                        }
+                    }
+
+                    currentUser = authenticatedUser;
+                    isAuthenticated = true;
+                    
+                    // Show success message
+                    showSuccess(lt('Login successful! Redirecting...'));
+                    
+                    // Clear password field
+                    document.getElementById('password').value = '';
+                    
+                    // Redirect to dashboard after short delay
+                    setTimeout(() => {
+                        showDashboard();
+                    }, 1000);
+                } else {
+                    // Show error with user-friendly message
+                    let errorMessage = result.error;
+                    
+                    // Customize error messages for better UX
+                    if (result.errorCode === 'ACCOUNT_LOCKED') {
+                        errorMessage = result.error; // Already has time remaining
+                    } else if (result.errorCode === 'ACCOUNT_FROZEN') {
+                        errorMessage = lt('Your account has been frozen. Please contact an administrator.');
+                    } else if (result.errorCode === 'INVALID_CREDENTIALS') {
+                        errorMessage = lt('Invalid email or password');
+                    }
+                    
+                    showError('passwordError', errorMessage);
+                    
+                    // Clear password field after failed attempt
+                    document.getElementById('password').value = '';
+                    
+                    // Log error for debugging (Task 21.1)
+                    console.error('Login failed:', result.errorCode, result.error);
+                }
+            } catch (error) {
+                // Handle network failures and unexpected errors (Task 21.1)
+                showError('passwordError', lt('An error occurred. Please check your connection and try again.'));
+                console.error('Login error:', error);
+                
+                // Clear password field
+                document.getElementById('password').value = '';
+            } finally {
+                // Hide loading state
+                loginButton.disabled = false;
+                loginButton.classList.remove('loading');
+            }
+        }
+
+        /**
+         * Toggle password visibility
+         */
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleButton = document.getElementById('passwordToggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleButton.textContent = lt('Hide');
+                toggleButton.setAttribute('aria-label', lt('Hide password'));
+                toggleButton.setAttribute('title', lt('Hide password'));
+            } else {
+                passwordInput.type = 'password';
+                toggleButton.textContent = lt('Show');
+                toggleButton.setAttribute('aria-label', lt('Show password'));
+                toggleButton.setAttribute('title', lt('Show password'));
+            }
+        }
+
+        /**
+         * Show error message
+         * @param {string} elementId - Error element ID
+         * @param {string} message - Error message
+         */
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+            errorElement.setAttribute('role', 'alert'); // Accessibility (Task 22.3)
+            playUiSound('error');
+            
+            // Add error class to input
+            const inputId = elementId.replace('Error', '');
+            const inputElement = document.getElementById(inputId);
+            if (inputElement) {
+                inputElement.classList.add('error');
+                inputElement.setAttribute('aria-invalid', 'true'); // Accessibility (Task 22.3)
+                inputElement.setAttribute('aria-describedby', elementId); // Accessibility (Task 22.3)
+            }
+        }
+
+        /**
+         * Clear all error messages
+         */
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('show');
+                el.textContent = '';
+                el.removeAttribute('role');
+            });
+            
+            document.querySelectorAll('input').forEach(el => {
+                el.classList.remove('error');
+                el.removeAttribute('aria-invalid');
+                el.removeAttribute('aria-describedby');
+            });
+        }
+
+        /**
+         * Show success message
+         * @param {string} message - Success message
+         */
+        function showSuccess(message) {
+            const successElement = document.getElementById('successMessage');
+            successElement.textContent = message;
+            successElement.classList.add('show');
+            successElement.setAttribute('role', 'status'); // Accessibility (Task 22.3)
+            playUiSound('success');
+            
+            setTimeout(() => {
+                successElement.classList.remove('show');
+                successElement.removeAttribute('role');
+            }, 3000);
+        }
+
+        // ============================================================================
+        // LOGOUT FUNCTIONALITY (Task 18)
+        // ============================================================================
+
+        function handleLogout() {
+            if (confirm(lt('Are you sure you want to logout?'))) {
+                // Clear session
+                SessionManager.clearSession();
+                
+                // Clear cached data
+                currentSession = null;
+                currentUser = null;
+                
+                // Redirect to login
+                showLogin();
+            }
+        }
+
+        // ============================================================================
+        // VIEW MANAGEMENT
+        // ============================================================================
+
+        function showLogin() {
+            document.getElementById('loginContainer').classList.add('active');
+            document.getElementById('dashboardContainer').classList.remove('active');
+            
+            // Clear form
+            document.getElementById('loginForm').reset();
+            clearErrors();
+        }
+
+        function getRuntimeBaseUrl() {
+            if (typeof window !== 'undefined' && window.location) {
+                const protocol = window.location.protocol || '';
+                if (protocol === 'http:' || protocol === 'https:') {
+                    return window.location.origin || 'http://127.0.0.1:8000';
+                }
+
+                if (protocol === 'file:') {
+                    const href = window.location.href || '';
+                    const lastSlash = href.lastIndexOf('/');
+                    if (lastSlash > 0) {
+                        return href.slice(0, lastSlash);
+                    }
+                }
+            }
+
+            return 'http://127.0.0.1:8000';
+        }
+
+        function getPreferredServerLang() {
+            try {
+                const i18nLang = window.GSAI18n && typeof window.GSAI18n.getCurrentLang === 'function'
+                    ? window.GSAI18n.getCurrentLang()
+                    : '';
+                if (String(i18nLang || '').toLowerCase().startsWith('ro')) {
+                    return 'ro';
+                }
+
+                const storedLang = localStorage.getItem('gsa_lang') || '';
+                if (String(storedLang || '').toLowerCase().startsWith('ro')) {
+                    return 'ro';
+                }
+            } catch (error) {
+                // Ignore storage errors and fall back to document/browser language.
+            }
+
+            const htmlLang = document && document.documentElement
+                ? String(document.documentElement.lang || '')
+                : '';
+            if (htmlLang.toLowerCase().startsWith('ro')) {
+                return 'ro';
+            }
+
+            return String(navigator.language || '').toLowerCase().startsWith('ro') ? 'ro' : 'en';
+        }
+
+        function buildLocalServerRoute(routeKind) {
+            const normalizedRoute = routeKind === 'app' ? 'app' : 'login';
+            return `http://127.0.0.1:8000/${getPreferredServerLang()}/${normalizedRoute}`;
+        }
+
+        async function canReachLocalServer(timeoutMs = 1500) {
+            if (isLocalFileRuntime()) {
+                return false;
+            }
+
+            const controller = typeof AbortController === 'function' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+            try {
+                const response = await fetch('/api/health', {
+                    cache: 'no-store',
+                    signal: controller ? controller.signal : undefined
+                });
+                return response.ok;
+            } catch (error) {
+                return false;
+            } finally {
+                if (timer) {
+                    clearTimeout(timer);
+                }
+            }
+        }
+
+        async function maybeRedirectFileRuntimeToServer(routeKind) {
+            if (!isLocalFileRuntime()) {
+                return false;
+            }
+
+            if (!canProgrammaticallyNavigateLocalRuntime()) {
+                return false;
+            }
+
+            // File URLs are isolated origins in Chromium, so programmatic redirects from
+            // a local file can still trigger unsafe frame navigation warnings. Prefer a
+            // user click via the manual navigation screen/link instead.
+            return false;
+        }
+
+        function normalizeLocalFileHref(href) {
+            return String(href || '').split('#')[0];
+        }
+
+        function resolveRuntimeNavigationHref(target) {
+            if (typeof window === 'undefined' || !window.location) {
+                return '';
+            }
+
+            try {
+                return new URL(String(target || ''), window.location.href).href;
+            } catch (error) {
+                return '';
+            }
+        }
+
+        function isUnsafeLocalFileSelfNavigation(target) {
+            if (!isLocalFileRuntime()) {
+                return false;
+            }
+
+            const resolvedHref = resolveRuntimeNavigationHref(target);
+            if (!resolvedHref || !resolvedHref.startsWith('file:')) {
+                return false;
+            }
+
+            return normalizeLocalFileHref(resolvedHref) === normalizeLocalFileHref(window.location.href);
+        }
+
+        function installLocalFileNavigationGuard() {
+            if (!isLocalFileRuntime() || window.__GSA_LOCAL_FILE_NAV_GUARD__) {
+                return;
+            }
+
+            window.__GSA_LOCAL_FILE_NAV_GUARD__ = true;
+
+            document.addEventListener('click', event => {
+                const anchor = event.target instanceof Element
+                    ? event.target.closest('a[href]')
+                    : null;
+                if (!anchor) return;
+
+                const href = anchor.getAttribute('href') || '';
+                if (!href || href.startsWith('#') || href.startsWith('javascript:')) {
+                    return;
+                }
+
+                if (!isUnsafeLocalFileSelfNavigation(href)) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopPropagation();
+                console.warn('Blocked unsafe local file self-navigation:', href);
+            }, true);
+
+            document.addEventListener('submit', event => {
+                const form = event.target instanceof HTMLFormElement ? event.target : null;
+                if (!form) return;
+
+                const action = form.getAttribute('action') || window.location.href;
+                if (!isUnsafeLocalFileSelfNavigation(action)) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopPropagation();
+                console.warn('Blocked unsafe local file form navigation:', action);
+            }, true);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', installLocalFileNavigationGuard, { once: true });
+        } else {
+            installLocalFileNavigationGuard();
+        }
+
+        function buildAppUrl(fileName) {
+            if (isLocalFileRuntime()) {
+                return buildLocalServerRoute('app');
+            }
+
+            const lang = window.GSAI18n && typeof window.GSAI18n.getCurrentLang === 'function'
+                ? window.GSAI18n.getCurrentLang()
+                : 'en';
+            const localizedPath = window.GSAI18n && typeof window.GSAI18n.getLocalizedPath === 'function'
+                ? window.GSAI18n.getLocalizedPath(lang, 'app')
+                : `/${lang}/app`;
+            return `${getRuntimeBaseUrl()}${localizedPath}`;
+        }
+
+        function isLocalFileRuntime() {
+            return typeof window !== 'undefined' &&
+                window.location &&
+                window.location.protocol === 'file:';
+        }
+
+        function canProgrammaticallyNavigateLocalRuntime() {
+            if (typeof window === 'undefined') {
+                return false;
+            }
+
+            try {
+                return window.top === window.self;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function showManualAppLaunch(targetUrl) {
+            const successElement = document.getElementById('successMessage');
+            if (!successElement) {
+                return;
+            }
+
+            successElement.innerHTML = `
+                Login successful. Click below to open GSA Master on the local server.
+                <div style="margin-top:14px;">
+                    <a href="${targetUrl}" class="login-button" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">
+                        Open GSA Master
+                    </a>
+                </div>
+                <div style="margin-top:10px;font-size:12px;color:#64748b;line-height:1.5;">
+                    If this page does not open, start the app with launch-app.js or start-server.bat and try again.
+                </div>
+            `;
+            successElement.classList.add('show');
+        }
+
+        function redirectAuthenticatedUserToApp() {
+            const targetUrl = buildAppUrl('app');
+            if (isLocalFileRuntime()) {
+                void maybeRedirectFileRuntimeToServer('app').then(redirected => {
+                    if (redirected) {
+                        return;
+                    }
+
+                    showManualAppLaunch(targetUrl);
+                });
+                return;
+            }
+
+            window.location.replace(targetUrl);
+        }
+
+        function showDashboard() {
+            redirectAuthenticatedUserToApp();
+            return;
+
+            document.getElementById('loginContainer').classList.remove('active');
+            document.getElementById('dashboardContainer').classList.add('active');
+            
+            // Update user info
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userRole').textContent = lt(currentUser.role);
+            
+            // Show/hide cards based on role and permissions
+            updateDashboardVisibility();
+            
+            // Load notifications if OPERATOR
+            if (currentUser.role === 'OPERATOR') {
+                updateNotificationBadge();
+            }
+        }
+
+        function updateDashboardVisibility() {
+            const role = currentUser.role;
+            const permissions = currentUser.uiPermissions;
+            
+            // Account Management (OPERATOR, CO_OPERATOR, TEACHER)
+            if (role === 'OPERATOR' || role === 'CO_OPERATOR' || role === 'TEACHER') {
+                document.getElementById('accountManagementCard').style.display = 'block';
+            }
+            
+            // Notifications (OPERATOR only)
+            if (role === 'OPERATOR') {
+                document.getElementById('notificationsCard').style.display = 'block';
+            }
+            
+            // UI Permissions (OPERATOR only)
+            if (role === 'OPERATOR') {
+                document.getElementById('permissionsCard').style.display = 'block';
+            }
+            
+            // Brain Games (STUDENT)
+            if (role === 'STUDENT') {
+                document.getElementById('brainGamesCard').style.display = 'block';
+            }
+        }
+
+        // ============================================================================
+        // ACCOUNT MANAGEMENT (Task 13, enhanced with Task 21.1)
+        // ============================================================================
+
+        async function handleCreateAccount(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('newEmail').value.trim();
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('newRole').value;
+            
+            // Clear previous errors
+            document.getElementById('newEmailError').classList.remove('show');
+            document.getElementById('newPasswordError').classList.remove('show');
+            
+            try {
+                // Create account with error handling (Task 21.1)
+                await AccountManager.createAccount(email, password, role, currentUser.id);
+                
+                // Invalidate cache after data change (Task 22.1)
+                dataCache.invalidate();
+                
+                alert(lt('Account created successfully!'));
+                closeModal('createAccountModal');
+                document.getElementById('createAccountForm').reset();
+                
+                // Reload accounts if viewing
+                if (document.getElementById('viewAccountsModal').classList.contains('active')) {
+                    loadAccounts();
+                }
+                
+                // Update notification badge if OPERATOR
+                if (currentUser.role === 'OPERATOR') {
+                    updateNotificationBadge();
+                }
+            } catch (error) {
+                // Show user-friendly error message (Task 21.1)
+                console.error('Error creating account:', error);
+                
+                let errorMessage = error.message;
+                if (error.message.includes('email')) {
+                    document.getElementById('newEmailError').textContent = errorMessage;
+                    document.getElementById('newEmailError').classList.add('show');
+                } else {
+                    alert(lt('Error creating account: {{message}}', { message: errorMessage }));
+                }
+            }
+        }
+
+        /**
+         * Load all accounts into table (optimized with caching - Task 22.1)
+         */
+        function loadAccounts() {
+            try {
+                // Use cached data to minimize localStorage reads (Task 22.1)
+                const users = dataCache.getUsers();
+                const tbody = document.getElementById('accountsTableBody');
+                tbody.innerHTML = '';
+                
+                // Use document fragment for better performance (Task 22.1)
+                const fragment = document.createDocumentFragment();
+                
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    
+                    const creatorEmail = user.createdBy === 'system' ? lt('System') : 
+                        (UserDB.getById(user.createdBy)?.email || lt('Unknown'));
+                    
+                    row.innerHTML = `
+                        <td>${user.email}</td>
+                        <td>${lt(user.role)}</td>
+                        <td><span class="status-badge status-${user.accountStatus.toLowerCase()}">${lt(user.accountStatus)}</span></td>
+                        <td>${user.multiDevicePermission ? lt('Yes') : lt('No')}</td>
+                        <td>${creatorEmail}</td>
+                        <td class="action-buttons">
+                            ${currentUser.role === 'OPERATOR' ? `
+                                <button class="btn btn-secondary" onclick="editAccount('${user.id}')" aria-label="${lt('Edit')} ${user.email}">${lt('Edit')}</button>
+                                ${user.role !== 'OPERATOR' ? `
+                                    <button class="btn btn-danger" onclick="deleteAccount('${user.id}')" aria-label="${lt('Delete')} ${user.email}">${lt('Delete')}</button>
+                                    <button class="btn ${user.accountStatus === 'ACTIVE' ? 'btn-danger' : 'btn-success'}" 
+                                        onclick="toggleAccountStatus('${user.id}', '${user.accountStatus}')"
+                                        aria-label="${user.accountStatus === 'ACTIVE' ? lt('Freeze') : lt('Unfreeze')} ${user.email}">
+                                        ${user.accountStatus === 'ACTIVE' ? lt('Freeze') : lt('Unfreeze')}
+                                    </button>
+                                    ${user.role !== 'OPERATOR' ? `
+                                        <button class="btn btn-secondary" onclick="toggleMultiDevice('${user.id}', ${user.multiDevicePermission})"
+                                            aria-label="${user.multiDevicePermission ? lt('Revoke Multi-Device') : lt('Grant Multi-Device')} ${user.email}">
+                                            ${user.multiDevicePermission ? lt('Revoke Multi-Device') : lt('Grant Multi-Device')}
+                                        </button>
+                                    ` : ''}
+                                ` : ''}
+                            ` : ''}
+                        </td>
+                    `;
+                    
+                    fragment.appendChild(row);
+                });
+                
+                tbody.appendChild(fragment);
+            } catch (error) {
+                console.error('Error loading accounts:', error);
+                alert(lt('Error loading accounts. Please try again.'));
+            }
+        }
+
+        /**
+         * Edit account
+         * @param {string} userId - User ID to edit
+         */
+        function editAccount(userId) {
+            try {
+                const user = UserDB.getById(userId);
+                if (!user) {
+                    alert(lt('User not found'));
+                    return;
+                }
+                
+                document.getElementById('editUserId').value = user.id;
+                document.getElementById('editEmail').value = user.email;
+                document.getElementById('editPassword').value = '';
+                document.getElementById('editRole').value = user.role;
+                
+                openModal('editAccountModal');
+            } catch (error) {
+                console.error('Error loading user for edit:', error);
+                alert(lt('Error loading user. Please try again.'));
+            }
+        }
+
+        async function handleEditAccount(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('editUserId').value;
+            const email = document.getElementById('editEmail').value.trim();
+            const password = document.getElementById('editPassword').value;
+            const role = document.getElementById('editRole').value;
+            
+            const updates = { email, role };
+            if (password) {
+                updates.password = password;
+            }
+            
+            try {
+                await AccountManager.updateAccount(userId, updates);
+                
+                // Invalidate cache after data change (Task 22.1)
+                dataCache.invalidate();
+                
+                alert(lt('Account updated successfully!'));
+                closeModal('editAccountModal');
+                loadAccounts();
+                
+                // If editing current user, update session
+                if (userId === currentUser.id) {
+                    currentUser = UserDB.getById(userId);
+                    document.getElementById('userEmail').textContent = currentUser.email;
+                    document.getElementById('userRole').textContent = lt(currentUser.role);
+                }
+            } catch (error) {
+                console.error('Error updating account:', error);
+                alert(lt('Error updating account: {{message}}', { message: error.message }));
+            }
+        }
+
+        async function deleteAccount(userId) {
+            if (confirm(lt('Are you sure you want to delete this account? This action cannot be undone.'))) {
+                try {
+                    await AccountManager.deleteAccount(userId);
+                    
+                    // Invalidate cache after data change (Task 22.1)
+                    dataCache.invalidate();
+                    
+                    alert(lt('Account deleted successfully!'));
+                    loadAccounts();
+                } catch (error) {
+                    console.error('Error deleting account:', error);
+                    alert(lt('Error deleting account: {{message}}', { message: error.message }));
+                }
+            }
+        }
+
+        async function toggleAccountStatus(userId, currentStatus) {
+            const newStatus = currentStatus === 'ACTIVE' ? 'FROZEN' : 'ACTIVE';
+            const action = newStatus === 'FROZEN' ? 'freeze' : 'unfreeze';
+            
+            const confirmKey = action === 'freeze'
+                ? 'Are you sure you want to freeze this account?'
+                : 'Are you sure you want to unfreeze this account?';
+            if (confirm(lt(confirmKey))) {
+                try {
+                    await AccountManager.setAccountStatus(userId, newStatus);
+                    
+                    // Invalidate cache after data change (Task 22.1)
+                    dataCache.invalidate();
+                    
+                    alert(lt(action === 'freeze' ? 'Account frozen successfully!' : 'Account unfrozen successfully!'));
+                    loadAccounts();
+                } catch (error) {
+                    console.error('Error changing account status:', error);
+                    alert(lt('Error changing account status: {{message}}', { message: error.message }));
+                }
+            }
+        }
+
+        async function toggleMultiDevice(userId, currentPermission) {
+            const action = currentPermission ? 'revoke' : 'grant';
+            
+            const confirmKey = action === 'revoke'
+                ? 'Are you sure you want to revoke multi-device permission?'
+                : 'Are you sure you want to grant multi-device permission?';
+            if (confirm(lt(confirmKey))) {
+                try {
+                    if (currentPermission) {
+                        await MultiDeviceController.revokeMultiDevicePermission(userId);
+                        alert(lt('Multi-device permission revoked!'));
+                    } else {
+                        await MultiDeviceController.grantMultiDevicePermission(userId);
+                        alert(lt('Multi-device permission granted!'));
+                    }
+                    
+                    // Invalidate cache after data change (Task 22.1)
+                    dataCache.invalidate();
+                    
+                    loadAccounts();
+                } catch (error) {
+                    console.error('Error changing multi-device permission:', error);
+                    alert(lt('Error changing multi-device permission: {{message}}', { message: error.message }));
+                }
+            }
+        }
+
+        // ============================================================================
+        // NOTIFICATIONS (Task 15, enhanced with Task 21.1)
+        // ============================================================================
+
+        async function updateNotificationBadge() {
+            try {
+                const notifications = await NotificationSystem.getNotifications(true);
+                const badge = document.getElementById('notificationBadge');
+                
+                if (notifications.length > 0) {
+                    badge.textContent = notifications.length;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error updating notification badge:', error);
+                // Fail silently for badge updates
+            }
+        }
+
+        async function loadNotifications(unreadOnly = false) {
+            try {
+                const notifications = await NotificationSystem.getNotifications(unreadOnly);
+                const container = document.getElementById('notificationsList');
+                
+                if (notifications.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <p>${lt('No notifications')}</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = '';
+                
+                notifications.forEach(notification => {
+                    const item = document.createElement('div');
+                    item.className = `notification-item ${!notification.isRead ? 'unread' : ''}`;
+                    item.onclick = () => markNotificationAsRead(notification.id);
+                    item.setAttribute('role', 'button');
+                    item.setAttribute('tabindex', '0');
+                    item.setAttribute('aria-label', lt('Notification: {{creatorEmail}} created account', {
+                        creatorEmail: notification.creatorEmail
+                    }));
+                    
+                    const date = new Date(notification.timestamp);
+                    const timeStr = date.toLocaleString();
+                    
+                    item.innerHTML = `
+                        <div class="notification-header">
+                            <span class="notification-title">${lt('New Account Created')}</span>
+                            <span class="notification-time">${timeStr}</span>
+                        </div>
+                        <div class="notification-body">
+                            ${lt('{{creatorEmail}} created a {{createdAccountRole}} account for {{createdAccountEmail}}', {
+                                creatorEmail: notification.creatorEmail,
+                                createdAccountRole: notification.createdAccountRole,
+                                createdAccountEmail: notification.createdAccountEmail
+                            })}
+                        </div>
+                    `;
+                    
+                    container.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                const container = document.getElementById('notificationsList');
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>${lt('Error loading notifications. Please try again.')}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function markNotificationAsRead(notificationId) {
+            try {
+                await NotificationSystem.markAsRead(notificationId);
+                loadNotifications(document.getElementById('filterUnreadNotifications').classList.contains('active'));
+                updateNotificationBadge();
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+                // Fail silently for mark as read
+            }
+        }
+
+        // ============================================================================
+        // UI PERMISSIONS (Task 16, enhanced with Task 21.1)
+        // ============================================================================
+
+        function loadUserPermissions() {
+            try {
+                const userId = document.getElementById('permissionUserId').value;
+                if (!userId) return;
+                
+                const user = UserDB.getById(userId);
+                if (!user) {
+                    alert(lt('User not found'));
+                    return;
+                }
+                
+                const permissions = user.uiPermissions;
+                const editor = document.getElementById('permissionsEditor');
+                
+                editor.innerHTML = `
+                    <div style="display: grid; gap: 15px;">
+                        ${Object.keys(permissions).map(key => `
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" 
+                                    id="perm_${key}" 
+                                    ${permissions[key] ? 'checked' : ''}
+                                    style="width: 20px; height: 20px; cursor: pointer;"
+                                    aria-label="${formatPermissionName(key)}">
+                                <span style="color: var(--navy); font-size: 14px;">${formatPermissionName(key)}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading user permissions:', error);
+                alert(lt('Error loading permissions. Please try again.'));
+            }
+        }
+
+        function formatPermissionName(key) {
+            return key
+                .replace('canView', '')
+                .replace(/([A-Z])/g, ' $1')
+                .trim();
+        }
+
+        async function saveUserPermissions() {
+            try {
+                const userId = document.getElementById('permissionUserId').value;
+                if (!userId) {
+                    alert(lt('Please select a user'));
+                    return;
+                }
+                
+                const user = UserDB.getById(userId);
+                if (!user) {
+                    alert(lt('User not found'));
+                    return;
+                }
+                
+                const permissions = {};
+                Object.keys(user.uiPermissions).forEach(key => {
+                    const checkbox = document.getElementById(`perm_${key}`);
+                    permissions[key] = checkbox ? checkbox.checked : false;
+                });
+                
+                await AccountManager.updateAccount(userId, { uiPermissions: permissions });
+                alert(lt('Permissions updated successfully!'));
+            } catch (error) {
+                console.error('Error updating permissions:', error);
+                alert(lt('Error updating permissions: {{message}}', { message: error.message }));
+            }
+        }
+
+        // ============================================================================
+        // BRAIN GAMES (Task 17, enhanced with Task 21.1)
+        // ============================================================================
+
+        async function loadBrainGames() {
+            try {
+                const container = document.getElementById('brainGamesList');
+                
+                const games = [
+                    { id: 'Abacus_Comparison', name: 'Abacus Comparison', unlimited: true },
+                    { id: 'Abacus_Flashcards', name: 'Abacus Flashcards', unlimited: true },
+                    { id: 'Abacus_Counting', name: 'Abacus Counting', unlimited: true },
+                    { id: 'Math_Quiz', name: 'Math Quiz', unlimited: false },
+                    { id: 'Memory_Game', name: 'Memory Game', unlimited: false }
+                ];
+                
+                container.innerHTML = '';
+                
+                for (const game of games) {
+                    const canPlay = await ContentAccessController.canPlayGame(currentUser.id, game.id);
+                    const remaining = await ContentAccessController.getRemainingPlays(currentUser.id, game.id);
+                    
+                    const gameCard = document.createElement('div');
+                    gameCard.style.cssText = 'padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; margin-bottom: 15px;';
+                    gameCard.setAttribute('role', 'article');
+                    gameCard.setAttribute('aria-label', lt('{{gameName}} game card', { gameName: game.name }));
+                    
+                    gameCard.innerHTML = `
+                        <h3 style="color: var(--navy); margin-bottom: 10px;">${game.name}</h3>
+                        <p style="color: #64748b; font-size: 14px; margin-bottom: 10px;">
+                            ${game.unlimited
+                                ? lt('Unlimited plays')
+                                : lt('{{remaining}} plays remaining today', {
+                                    remaining: remaining === Infinity ? lt('Unlimited') : remaining
+                                })}
+                        </p>
+                        <button class="btn btn-primary" 
+                            ${!canPlay ? 'disabled' : ''}
+                            onclick="playGame('${game.id}')"
+                            aria-label="${lt('Play {{gameName}}', { gameName: game.name })}">
+                            ${canPlay ? lt('Play Now') : lt('Limit Reached')}
+                        </button>
+                    `;
+                    
+                    container.appendChild(gameCard);
+                }
+            } catch (error) {
+                console.error('Error loading brain games:', error);
+                const container = document.getElementById('brainGamesList');
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>${lt('Error loading games. Please try again.')}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function playGame(gameId) {
+            try {
+                // Record the play
+                const remaining = await ContentAccessController.recordGamePlay(currentUser.id, gameId);
+                
+                alert(lt('Playing {{gameId}}! You have {{remaining}} plays remaining today.', {
+                    gameId,
+                    remaining: remaining === Infinity ? lt('unlimited') : remaining
+                }));
+                
+                // Reload games to update counts
+                loadBrainGames();
+            } catch (error) {
+                console.error('Error playing game:', error);
+                alert(lt('Error starting game. Please try again.'));
+            }
+        }
+
+        // ============================================================================
+        // MODAL MANAGEMENT
+        // ============================================================================
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            playUiSound('open');
+            
+            // Load data based on modal
+            if (modalId === 'createAccountModal') {
+                populateRoleOptions();
+            } else if (modalId === 'viewAccountsModal') {
+                loadAccounts();
+            } else if (modalId === 'notificationsModal') {
+                loadNotifications(false);
+            } else if (modalId === 'permissionsModal') {
+                populateUserOptions();
+            } else if (modalId === 'brainGamesModal') {
+                loadBrainGames();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            playUiSound('close');
+        }
+
+        function populateRoleOptions() {
+            const select = document.getElementById('newRole');
+            select.innerHTML = '';
+            
+            const allowedRoles = RoleBasedAccessController.ROLE_HIERARCHY[currentUser.role] || [];
+            
+            // Filter out OPERATOR for non-OPERATOR users
+            const roles = allowedRoles.filter(role => {
+                if (currentUser.role !== 'OPERATOR' && role === 'OPERATOR') {
+                    return false;
+                }
+                if (currentUser.role === 'CO_OPERATOR' && role === 'CO_OPERATOR') {
+                    return false;
+                }
+                return true;
+            });
+            
+            roles.forEach(role => {
+                const option = document.createElement('option');
+                option.value = role;
+                option.textContent = lt(role);
+                select.appendChild(option);
+            });
+        }
+
+        function populateUserOptions() {
+            const select = document.getElementById('permissionUserId');
+            select.innerHTML = `<option value="">${lt('Select a user...')}</option>`;
+            
+            const users = UserDB.getAll();
+            users.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.id;
+                option.textContent = `${user.email} (${lt(user.role)})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    playUiSound('close');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
