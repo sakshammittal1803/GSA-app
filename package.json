@@ -23,6 +23,9 @@
     "node": ">=14.0.0",
     "npm": ">=6.0.0"
   },
-  "dependencies": {},
+  "dependencies": {
+    "mammoth": "^1.12.0",
+    "pdfjs-dist": "^5.7.284"
+  },
   "devDependencies": {}
 }
